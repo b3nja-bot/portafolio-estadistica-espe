@@ -1,6 +1,5 @@
 /**
- * CONTROLADOR DE INTERFAZ, NAVEGACIÓN, EFECTOS LIQUID GLASS LOCALIZADOS
- * Y ANIMACIONES DE INTRODUCCIÓN POR PÁGINA
+ * CONTROLADOR DE PÁGINAS INDEPENDIENTES, NAVEGACIÓN INTUITIVA Y EFECTOS LIQUID GLASS
  * Universidad de las Fuerzas Armadas ESPE — Estadística (NRC 36256)
  */
 
@@ -8,7 +7,7 @@
     "use strict";
 
     // =========================================================================
-    // 1. EFECTO LOCALIZADO LIQUID GLASS AL DESLIZAR EL MOUSE EN TARJETAS
+    // 1. ILUMINACIÓN REFRACTIVA LOCALIZADA EN TARJETAS (SIN DISTORSIÓN)
     // =========================================================================
     function initLocalizedLiquidCards() {
         const cards = document.querySelectorAll(".apple-card, .liquid-card, .liquid-subcard");
@@ -26,31 +25,18 @@
                     card.style.setProperty("--mx", `${x.toFixed(1)}px`);
                     card.style.setProperty("--my", `${y.toFixed(1)}px`);
                     card.style.setProperty("--spot-opacity", "1");
-
-                    // Micro-inclinación sutil y controlada (máximo 1.3 grados) solo en tarjetas principales
-                    if (card.classList.contains("apple-card") || card.classList.contains("liquid-card")) {
-                        const normX = (x / Math.max(rect.width, 1)) - 0.5;
-                        const normY = (y / Math.max(rect.height, 1)) - 0.5;
-                        const maxTilt = 1.3;
-                        const rx = (-normY * maxTilt).toFixed(2);
-                        const ry = (normX * maxTilt).toFixed(2);
-                        card.style.setProperty("--rx", `${rx}deg`);
-                        card.style.setProperty("--ry", `${ry}deg`);
-                    }
                 });
             }, { passive: true });
 
             card.addEventListener("pointerleave", () => {
                 if (rafId) cancelAnimationFrame(rafId);
                 card.style.setProperty("--spot-opacity", "0");
-                card.style.setProperty("--rx", "0deg");
-                card.style.setProperty("--ry", "0deg");
             }, { passive: true });
         });
     }
 
     // =========================================================================
-    // 2. ANIMACIÓN DE CONTADORES NUMÉRICOS DE MOVILIDAD
+    // 2. ANIMACIÓN DE CONTADORES NUMÉRICOS
     // =========================================================================
     function animateCounters(container) {
         const scope = container || document;
@@ -58,7 +44,7 @@
         counters.forEach((el) => {
             const target = parseInt(el.getAttribute("data-count"), 10);
             if (isNaN(target)) return;
-            const duration = 950;
+            const duration = 850;
             const start = performance.now();
 
             const step = (now) => {
@@ -90,13 +76,11 @@
         ];
         viewEl.classList.remove(...introClasses);
 
-        // Asignar retrasos escalonados a los bloques hijos (.intro-item)
         const items = viewEl.querySelectorAll(".intro-item");
         items.forEach((item, idx) => {
-            item.style.setProperty("--delay", `${idx * 85}ms`);
+            item.style.setProperty("--delay", `${idx * 75}ms`);
         });
 
-        // Reiniciar trazos vectoriales SVG de rutas de transporte
         const svgPaths = viewEl.querySelectorAll(".svg-route-draw");
         svgPaths.forEach((path) => {
             path.style.animation = "none";
@@ -104,27 +88,22 @@
             path.style.animation = "";
         });
 
-        // Forzar reflow y aplicar la animación de introducción correspondiente a la página
         void viewEl.offsetWidth;
         viewEl.classList.add("page-intro-" + pageId);
-
-        // Animar contadores si existen en la vista o en el hero
-        if (pageId === "indice") {
-            animateCounters(document.getElementById("hero"));
-        }
         animateCounters(viewEl);
     }
 
     // =========================================================================
-    // 4. NAVEGACIÓN ENTRE PÁGINAS (ÍNDICE, PARCIAL 1, PARCIAL 2, PARCIAL 3)
+    // 4. CAMBIO DE PÁGINA COMPLETO (OCULTA HERO EN PARCIALES Y VA AL TOPE)
     // =========================================================================
-    window.goToPage = function (pageId, skipScroll) {
+    window.goToPage = function (pageId, skipHistory) {
         const pages = ["indice", "parcial-1", "parcial-2", "parcial-3"];
+        const validPage = pages.includes(pageId) ? pageId : "indice";
 
         pages.forEach((p) => {
             const el = document.getElementById("view-" + p);
             if (el) {
-                if (p === pageId) {
+                if (p === validPage) {
                     el.classList.remove("hidden");
                 } else {
                     el.classList.add("hidden");
@@ -132,7 +111,7 @@
             }
         });
 
-        // Actualizar botones de navegación de escritorio y móvil
+        // Actualizar estado de botones en la barra superior y móvil
         const navMap = {
             "indice": ["nav-btn-indice", "mob-btn-indice"],
             "parcial-1": ["nav-btn-p1", "mob-btn-p1"],
@@ -140,39 +119,29 @@
             "parcial-3": ["nav-btn-p3", "mob-btn-p3"]
         };
 
-        const inactiveDesktop = "px-3.5 py-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-all flex items-center gap-1.5 text-xs font-semibold";
+        const inactiveDesktop = "px-3.5 py-2 rounded-xl text-slate-800 hover:text-slate-950 hover:bg-white/75 transition-all flex items-center gap-1.5 text-xs font-semibold";
         const activeDesktop = "px-3.5 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all tab-active";
 
-        const inactiveMobile = "flex-1 py-2 px-2 rounded-xl text-slate-700 hover:bg-white/60 transition-all flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold";
+        const inactiveMobile = "flex-1 py-2 px-2 rounded-xl text-slate-800 hover:bg-white/60 transition-all flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold";
         const activeMobile = "flex-1 py-2 px-2 rounded-xl font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition-all tab-active";
 
         Object.keys(navMap).forEach((key) => {
             const [deskId, mobId] = navMap[key];
             const deskEl = document.getElementById(deskId);
             const mobEl = document.getElementById(mobId);
-            const isCurrent = key === pageId;
+            const isCurrent = key === validPage;
             if (deskEl) deskEl.className = isCurrent ? activeDesktop : inactiveDesktop;
             if (mobEl) mobEl.className = isCurrent ? activeMobile : inactiveMobile;
         });
 
-        // Sincronizar atmósfera del shader WebGL de océano con la página visitada
-        if (window.OceanSceneController) {
-            window.OceanSceneController.setSceneForPage(pageId);
-        }
+        // Posicionar inmediatamente en la parte superior como una página nueva
+        window.scrollTo({ top: 0, behavior: "instant" });
 
-        // Ejecutar animación de introducción específica de la página
-        triggerPageIntroAnimation(pageId);
+        // Ejecutar animación de introducción de la página activa
+        triggerPageIntroAnimation(validPage);
 
-        // Desplazamiento suave hacia la vista activa
-        if (!skipScroll) {
-            const targetEl = pageId === "indice" ? document.getElementById("hero") : document.getElementById("view-" + pageId);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-        }
-
-        if (history.pushState) {
-            history.pushState(null, null, "#" + pageId);
+        if (!skipHistory && history.pushState) {
+            history.pushState({ page: validPage }, "", "#" + validPage);
         }
 
         if (window.lucide) {
@@ -196,7 +165,7 @@
                     tab.className = "student-tab px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 tab-active flex items-center gap-1.5";
                 } else {
                     content.classList.add("hidden");
-                    tab.className = "student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-slate-200/90 text-slate-700 hover:bg-white flex items-center gap-1.5";
+                    tab.className = "student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-white/90 text-slate-800 hover:bg-white flex items-center gap-1.5";
                 }
             }
         });
@@ -248,8 +217,13 @@
         if (e.key === "Escape") window.closeModalPdf();
     });
 
+    window.addEventListener("popstate", () => {
+        const hash = window.location.hash.replace("#", "");
+        window.goToPage(hash || "indice", true);
+    });
+
     // =========================================================================
-    // 7. INICIALIZACIÓN AL CARGAR EL DOM
+    // 7. INICIALIZACIÓN
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
         if (window.lucide) {
@@ -265,7 +239,7 @@
                 setTimeout(() => {
                     const target = document.getElementById(hash);
                     if (target) target.scrollIntoView({ behavior: "smooth" });
-                }, 220);
+                }, 150);
             }
         } else if (hash === "parcial-2" || hash === "p2-muestra" || hash === "p2-individuales") {
             window.goToPage("parcial-2", true);
