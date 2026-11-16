@@ -1,5 +1,6 @@
 /**
- * OCEAN SHADER 6-SCENE DAY CYCLE (WebGL GLSL) — BUCLE CÍCLICO CONTINUO Y ULTRA SUAVE
+ * OCEAN SHADER 6-SCENE DAY CYCLE (WebGL GLSL)
+ * Incluye Viaducto Costero Arquitectónico con Flujo Luminoso de Tráfico y Reflejos en el Mar
  * Portafolio de Estadística — Movilidad y Transporte (ESPE)
  */
 
@@ -79,8 +80,6 @@
     const vec3  CLOUD_COL_CLEAR = vec3(1.00, 0.82, 0.65);
     const vec3  CLOUD_COL_STORM = vec3(0.42, 0.48, 0.56);
 
-    const float SUN_ARC_X        = -0.75;
-    const float SUN_ARC_Y_SCALE  = 0.38;
     const float SUN_GLOW_LO      = -0.10;
     const float SUN_GLOW_HI      = 0.06;
     const float SUN_HALO_EXP_A   = 380.0;
@@ -233,13 +232,6 @@
     const float SEA_CH_NIGHT = 0.75;
     const float SEA_CH_STORM = 2.30;
 
-    const float SEA_SPD_PREDAWN = 0.48;
-    const float SEA_SPD_DAWN  = 0.72;
-    const float SEA_SPD_DAY   = 0.62;
-    const float SEA_SPD_DUSK  = 0.80;
-    const float SEA_SPD_NIGHT = 0.52;
-    const float SEA_SPD_STORM = 1.15;
-
     const float FOG_DEN_PREDAWN = 0.010;
     const float FOG_DEN_DAWN  = 0.012;
     const float FOG_DEN_DAY   = 0.010;
@@ -261,7 +253,6 @@
       return x*x*x * (x*(x*6.0 - 15.0) + 10.0);
     }
 
-    // Interpolación cíclica de 6 escenas (incluye retorno suave de 5:PRE-DAWN a 0:DAWN)
     vec3 sCol(vec3 c0, vec3 c1, vec3 c2, vec3 c3, vec3 c4, vec3 c5) {
       int si = int(uSc);
       float bFactor = smoother(uBl);
@@ -365,12 +356,94 @@
       return normalize(n);
     }
 
+    // ═══════════════════════════════════════════════════════════════════
+    // VIADUCTO DE TRANSPORTE COSTERO Y ESTELAS ÓPTICAS DE TRÁFICO
+    // ═══════════════════════════════════════════════════════════════════
+    void evalCoastalBridge(vec3 dir, float time, float nightAmt, out float structMask, out vec3 lightEmission) {
+      structMask = 0.0;
+      lightEmission = vec3(0.0);
+
+      float x = dir.x / max(0.1, -dir.z);
+      float y = dir.y;
+
+      if (y < -0.005 || y > 0.075) return;
+
+      float deckY = 0.009;
+      float deckThick = 0.0016;
+
+      // Tablero continuo de la autopista en el horizonte
+      float deck = smoothstep(deckThick, deckThick * 0.4, abs(y - deckY));
+
+      // Pilares estructurales hacia el mar
+      float pierFreq = fract(x * 7.5);
+      float piers = step(y, deckY) * step(-0.002, y) * smoothstep(0.045, 0.02, abs(pierFreq - 0.5));
+
+      // 3 Torres Principales Atirantadas (Ingeniería Civil Vial)
+      float towers = 0.0;
+      float cables = 0.0;
+      float beacons = 0.0;
+
+      for (int i = -1; i <= 1; i++) {
+        float tx = float(i) * 0.36;
+        float dx = abs(x - tx);
+        float towerH = (i == 0) ? 0.056 : 0.046;
+
+        // Columna de la torre
+        float tCol = step(0.0, y) * step(y, towerH) * smoothstep(0.0045, 0.0018, dx);
+        towers = max(towers, tCol);
+
+        // Tirantes diagonales hacia el tablero
+        if (y > deckY && y < towerH && dx < 0.16 && dx > 0.003) {
+          float slope = (towerH - deckY) / 0.155;
+          float targetY = towerH - dx * slope;
+          float c1 = smoothstep(0.0012, 0.0003, abs(y - targetY));
+          float c2 = smoothstep(0.0012, 0.0003, abs(y - (deckY + (targetY - deckY) * 0.68)));
+          float c3 = smoothstep(0.0012, 0.0003, abs(y - (deckY + (targetY - deckY) * 0.38)));
+          cables = max(cables, (c1 + c2 + c3) * 0.55);
+        }
+
+        // Baliza luminosa superior de cada torre
+        float dBeacon = length(vec2(x - tx, y - towerH));
+        beacons += exp(-dBeacon * 420.0);
+      }
+
+      structMask = clamp(deck + piers + towers + cables, 0.0, 1.0);
+
+      // Flujo óptico de vehículos sobre el tablero (Estelas de faros xenón y luces traseras)
+      float trafficBand = exp(-pow((y - (deckY + 0.0012)) / 0.0020, 2.0));
+      if (trafficBand > 0.01) {
+        // Carril Este (Faros blancos/dorados cálidos de autobuses y vehículos)
+        float flowE1 = sin(x * 38.0 - time * 2.6) * 0.5 + 0.5;
+        float flowE2 = sin(x * 85.0 - time * 4.2 + 1.7) * 0.5 + 0.5;
+        float carsEast = pow(flowE1, 6.0) * 0.8 + pow(flowE2, 10.0) * 1.1;
+
+        // Carril Oeste (Luces traseras carmesí/ámbar)
+        float flowW1 = sin(x * 44.0 + time * 2.2 + 0.8) * 0.5 + 0.5;
+        float flowW2 = sin(x * 92.0 + time * 3.7 + 3.1) * 0.5 + 0.5;
+        float carsWest = pow(flowW1, 6.0) * 0.8 + pow(flowW2, 10.0) * 1.0;
+
+        // Luminarias viales continuas del viaducto
+        float streetLamps = pow(0.5 + 0.5 * cos(x * 110.0), 16.0) * 0.45;
+
+        float lumScale = mix(0.55, 1.65, nightAmt);
+        vec3 colEast  = vec3(1.00, 0.93, 0.78) * carsEast;
+        vec3 colWest  = vec3(1.00, 0.22, 0.12) * carsWest;
+        vec3 colLamps = vec3(0.35, 0.90, 0.72) * streetLamps;
+
+        lightEmission += (colEast + colWest + colLamps) * trafficBand * lumScale;
+      }
+
+      // Destello suave de las balizas de las torres
+      float pulse = 0.65 + 0.35 * sin(time * 2.4);
+      lightEmission += vec3(1.0, 0.25, 0.18) * beacons * pulse * mix(0.4, 1.4, nightAmt);
+    }
+
     void main() {
       vec2  uv = (gl_FragCoord.xy - uR * 0.5) / uR.y;
 
-      // Factores cíclicos suaves por escena
-      float storm = sF(0.0, 0.0, 0.0, 1.0, 0.0, 0.0);
+      float storm   = sF(0.0, 0.0, 0.0, 1.0, 0.0, 0.0);
       float starVis = sF(0.0, 0.0, 0.0, 0.0, 1.0, 0.65);
+      float nightGlow = sF(0.35, 0.0, 0.75, 0.70, 1.0, 0.80);
 
       float seaH  = sF(SEA_H_DAWN, SEA_H_DAY, SEA_H_DUSK, SEA_H_STORM, SEA_H_NIGHT, SEA_H_PREDAWN);
       float seaCh = sF(SEA_CH_DAWN, SEA_CH_DAY, SEA_CH_DUSK, SEA_CH_STORM, SEA_CH_NIGHT, SEA_CH_PREDAWN);
@@ -388,9 +461,8 @@
       vec3 seaBase  = sCol(SEA_BASE_DAWN,  SEA_BASE_DAY,  SEA_BASE_DUSK,  SEA_BASE_STORM,  SEA_BASE_NIGHT,  SEA_BASE_PREDAWN);
       vec3 seaWater = sCol(SEA_WATER_DAWN, SEA_WATER_DAY, SEA_WATER_DUSK, SEA_WATER_STORM, SEA_WATER_NIGHT, SEA_WATER_PREDAWN);
       vec3 fogCol   = sCol(FOG_COL_DAWN,   FOG_COL_DAY,   FOG_COL_DUSK,   FOG_COL_STORM,   FOG_COL_NIGHT,   FOG_COL_PREDAWN);
-      float fogDen  = sF(FOG_DEN_DAWN, FOG_DEN_DAY, FOG_DEN_DUSK, FOG_DEN_STORM, FOG_DEN_NIGHT, FOG_DEN_PREDAWN);
+      float fogDen  = sF(FOG_DEN_DAWN, FOG_DEN_DAY, FOG_DEN_DUSK, FOG_DEN_STORM, FOG_DEN_NIGHT, FOG_DEN_STORM);
 
-      // Posición solar cíclica suave
       float sunX = sF(-0.55, 0.0, 0.58, 0.65, 0.0, -0.62);
       float sunY = sF(0.06, 0.36, 0.03, -0.14, -0.25, -0.02);
       vec3  sunDir  = normalize(vec3(sunX, sunY, -1.0));
@@ -462,6 +534,14 @@
 
         skyCol += LT_COL_SHEET * ltFlash * LT_SHEET_BRIGHT;
 
+        // Integración del Viaducto Costero en el horizonte con perspectiva atmosférica
+        float bridgeMask;
+        vec3  bridgeLights;
+        evalCoastalBridge(rd, uT, nightGlow, bridgeMask, bridgeLights);
+        vec3 bridgeSilCol = mix(skyHori * 0.28, vec3(0.03, 0.06, 0.11), 0.72);
+        skyCol = mix(skyCol, bridgeSilCol, bridgeMask * 0.88);
+        skyCol += bridgeLights;
+
         float hzMist = exp(-abs(rd.y) * mix(HZ_MIST_CLEAR, HZ_MIST_STORM, storm));
         skyCol += fogCol * hzMist * (HZ_MIST_SCL + storm * HZ_MIST_STORM_ADD);
         skyCol  = mix(skyCol, skyCol * STORM_SKY_TINT, storm * STORM_SKY_TINT_AMT);
@@ -492,6 +572,12 @@
           reflSky += REFL_MOON_COL_B * pow(rMoon, REFL_MOON_EXP_B) * REFL_MOON_SCL_B * moonAmt;
           reflSky += REFL_MOON_COL_C * pow(rMoon, REFL_MOON_EXP_C) * REFL_MOON_SCL_C * moonAmt;
         }
+
+        // Reflejo real de las luces de tráfico del viaducto sobre las olas del océano
+        float rBridgeMask;
+        vec3  rBridgeLights;
+        evalCoastalBridge(vec3(reflDir.x, abs(reflDir.y) * 0.35 + 0.008, reflDir.z), uT, nightGlow, rBridgeMask, rBridgeLights);
+        reflSky += rBridgeLights * 0.65;
 
         float diff      = pow(dot(n, sunDir) * DIFF_WRAP + DIFF_LIFT, DIFF_EXP) * sunGlow;
         vec3  refracted = seaBase + diff * seaWater * DIFF_WATER_SCL;
@@ -584,11 +670,9 @@
     let qualityScale = 0.95;
     let resizeRAF = 0;
 
-    // Posición continua en el ciclo de 6 escenas [0, 6)
-    // Avanza automáticamente de forma ultra suave (~18 segundos por escena = 108s el ciclo completo)
     let cycleCursor = 0.85;
     let targetCursor = 0.85;
-    const AUTO_CYCLE_SPEED = 0.055; // escenas por segundo (transición muy lenta y orgánica)
+    const AUTO_CYCLE_SPEED = 0.055;
 
     const resize = () => {
         resizeRAF = 0;
@@ -638,7 +722,6 @@
         }
     };
 
-    // Interpolación circular más corta en el anillo [0, 6)
     const shortestDelta = (from, to) => {
         let diff = ((to - from) % N + N) % N;
         if (diff > N / 2) diff -= N;
@@ -652,10 +735,10 @@
         },
         setSceneForPage: function (pageId) {
             const map = {
-                "indice": 1,     // MEDIODÍA
-                "parcial-1": 0,  // MATUTINO
-                "parcial-2": 2,  // VESPERTINO
-                "parcial-3": 4   // NOCTURNO
+                "indice": 1,
+                "parcial-1": 0,
+                "parcial-2": 2,
+                "parcial-3": 4
             };
             if (map[pageId] !== undefined) {
                 const desired = map[pageId];
@@ -673,7 +756,6 @@
         lastNow = now;
         const elapsed = (now - t0) / 1000;
 
-        // Avance continuo en bucle infinito + amortiguación súper suave
         targetCursor += dt * AUTO_CYCLE_SPEED;
         cycleCursor += (targetCursor - cycleCursor) * (1 - Math.exp(-dt * 1.6));
 

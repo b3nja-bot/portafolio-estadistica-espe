@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LIQUID GLASS PRO & OCEAN SHADER UI SYSTEM (V2 — TRANSPARENCIA & TRANSPORTE)
+   LIQUID GLASS PRO & OCEAN SHADER UI SYSTEM (V3 — FOTOGRAFÍA VIAL & SHADER)
    Universidad de las Fuerzas Armadas ESPE — Portafolio de Estadística
    ========================================================================== */
 
@@ -9,10 +9,9 @@
     --espe-navy: #0B2545;
     --espe-dark: #061628;
 
-    /* Mayor transparencia para que el océano WebGL y el puente vial se aprecien con claridad */
     --glass-bg: rgba(255, 255, 255, 0.64);
     --glass-bg-strong: rgba(255, 255, 255, 0.78);
-    --glass-border-outer: rgba(255, 255, 255, 0.55);
+    --glass-border-outer: rgba(255, 255, 255, 0.58);
     --glass-shadow: 0 14px 38px -8px rgba(4, 15, 30, 0.22), 0 4px 12px -2px rgba(4, 15, 30, 0.12);
     --glass-shadow-hover: 0 22px 48px -10px rgba(4, 15, 30, 0.30), 0 6px 18px -3px rgba(0, 168, 107, 0.18);
     --glass-specular: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.90),
@@ -42,7 +41,7 @@ body {
 }
 
 /* ==========================================================================
-   1. FONDO WEBGL DEL OCÉANO + VIADUCTO DE TRANSPORTE COSTERO
+   1. FONDO WEBGL DEL OCÉANO + CORREDOR VIAL ARQUITECTÓNICO DE LARGA EXPOSICIÓN
    ========================================================================== */
 #webgl_canvas {
     position: fixed;
@@ -54,7 +53,6 @@ body {
     pointer-events: none;
 }
 
-/* Velo muy sutil para preservar el 100% de la vista del mar y el ciclo solar */
 .ambient-scrim {
     position: fixed;
     inset: 0;
@@ -62,100 +60,55 @@ body {
     pointer-events: none;
     background: linear-gradient(
         180deg,
-        rgba(6, 22, 40, 0.10) 0%,
-        rgba(6, 22, 40, 0.04) 45%,
-        rgba(6, 22, 40, 0.18) 100%
+        rgba(6, 22, 40, 0.08) 0%,
+        rgba(6, 22, 40, 0.02) 50%,
+        rgba(6, 22, 40, 0.22) 100%
     );
 }
 
-/* Escena Arquitectónica de Viaducto Costero y Flujo Vehicular Profesional */
+/* Corredor Vial Arquitectónico con Estelas Ópticas de Larga Exposición (Estilo Ingeniería Vial) */
 .coastal-transit-layer {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 170px;
+    height: 130px;
     z-index: 2;
     pointer-events: none;
     overflow: hidden;
-    opacity: 0.92;
+    opacity: 0.78;
 }
 
-/* Flujos vehiculares continuos (siluetas aerodinámicas + estelas luminosas) */
-.lane-flow-east-slow {
-    animation: flowEast 26s linear infinite;
+.light-trail-east-1 {
+    animation: streakEast 14s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
-.lane-flow-east-fast {
-    animation: flowEast 17s linear infinite;
-    animation-delay: -9s;
+.light-trail-east-2 {
+    animation: streakEast 19s linear infinite;
+    animation-delay: -6s;
 }
-.lane-flow-west-slow {
-    animation: flowWest 24s linear infinite;
-    animation-delay: -5s;
+.light-trail-west-1 {
+    animation: streakWest 16s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation-delay: -3s;
 }
-.lane-flow-west-fast {
-    animation: flowWest 15s linear infinite;
+.light-trail-west-2 {
+    animation: streakWest 22s linear infinite;
     animation-delay: -11s;
 }
 
-@keyframes flowEast {
-    0% { transform: translateX(-320px); }
-    100% { transform: translateX(1760px); }
+@keyframes streakEast {
+    0% { transform: translateX(-350px); opacity: 0; }
+    10% { opacity: 0.95; }
+    90% { opacity: 0.95; }
+    100% { transform: translateX(1650px); opacity: 0; }
 }
 
-@keyframes flowWest {
-    0% { transform: translateX(1760px); }
-    100% { transform: translateX(-320px); }
+@keyframes streakWest {
+    0% { transform: translateX(1650px); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { transform: translateX(-350px); opacity: 0; }
 }
 
-/* Galería Rotativa de Medios de Transporte en el Hero */
-.transport-showcase {
-    position: relative;
-    border-radius: 1.25rem;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    box-shadow: 0 18px 40px -10px rgba(4, 15, 30, 0.32),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
-    background: #061628;
-    min-height: 260px;
-    height: 100%;
-}
-
-.transport-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: scale(1.06);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 5.5s ease-out;
-    pointer-events: none;
-}
-
-.transport-slide.active {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-}
-
-.transport-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.transport-slide-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(6, 22, 40, 0.10) 0%,
-        rgba(6, 22, 40, 0.18) 45%,
-        rgba(6, 22, 40, 0.82) 100%
-    );
-}
-
-/* Contenedor principal de la aplicación */
 .app-shell {
     position: relative;
     z-index: 10;
@@ -165,10 +118,8 @@ body {
 }
 
 /* ==========================================================================
-   2. COMPONENTES LIQUID GLASS PRO (ALTA TRANSPARENCIA Y REFRACCIÓN)
+   2. COMPONENTES LIQUID GLASS PRO
    ========================================================================== */
-
-/* Barra de Navegación Superior */
 .liquid-nav {
     background: rgba(255, 255, 255, 0.66);
     backdrop-filter: saturate(190%) blur(22px);
@@ -178,7 +129,6 @@ body {
                 inset 0 -1px 0 0 rgba(255, 255, 255, 0.5);
 }
 
-/* Sub-barra de navegación interna en cada Parcial */
 .liquid-subnav {
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: saturate(190%) blur(22px);
@@ -188,7 +138,6 @@ body {
                 var(--glass-specular);
 }
 
-/* Tarjetas Liquid Glass Pro con iluminación localizada al pasar el puntero */
 .apple-card,
 .liquid-card {
     position: relative;
@@ -209,7 +158,6 @@ body {
     --spot-opacity: 0;
 }
 
-/* Reflejo especular suave localizado solo en la tarjeta activa */
 .apple-card::before,
 .liquid-card::before {
     content: "";
@@ -228,7 +176,6 @@ body {
     transition: opacity 0.25s ease;
 }
 
-/* Borde refractante localizado */
 .apple-card::after,
 .liquid-card::after {
     content: "";
@@ -265,10 +212,9 @@ body {
     transform: translateY(-3px);
 }
 
-/* Sub-tarjetas cristalinas más ligeras */
 .liquid-subcard {
     position: relative;
-    background: rgba(255, 255, 255, 0.58);
+    background: rgba(255, 255, 255, 0.60);
     backdrop-filter: saturate(180%) blur(14px);
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.72);
@@ -297,22 +243,53 @@ body {
 }
 
 .liquid-subcard:hover {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.84);
     border-color: rgba(0, 168, 107, 0.45);
     transform: translateY(-2px);
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
                 0 12px 26px -6px rgba(0, 92, 62, 0.14);
 }
 
-/* Escenario Hero Translúcido */
+/* Galería Fotográfica de Medios de Transporte en el Hero */
+.hero-photo-frame {
+    position: relative;
+    border-radius: 1.35rem;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 18px 40px -10px rgba(4, 15, 30, 0.35),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+    background: #061628;
+    isolation: isolate;
+}
+
+.hero-slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.75s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-slide-img.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hero-photo-frame:hover .hero-slide-img.active {
+    transform: scale(1.03);
+}
+
 .hero-glass-stage {
     position: relative;
     border-radius: 1.75rem;
     background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(255, 255, 255, 0.48) 55%,
-        rgba(240, 253, 247, 0.58) 100%
+        rgba(255, 255, 255, 0.60) 0%,
+        rgba(255, 255, 255, 0.46) 55%,
+        rgba(240, 253, 247, 0.56) 100%
     );
     backdrop-filter: saturate(190%) blur(20px);
     -webkit-backdrop-filter: saturate(190%) blur(20px);
@@ -322,7 +299,6 @@ body {
     overflow: hidden;
 }
 
-/* Barra HUD del Ciclo Horario (6 Escenas en Bucle Continuo) */
 .ocean-hud-bar {
     background: rgba(6, 22, 40, 0.64);
     backdrop-filter: saturate(180%) blur(18px);
@@ -376,7 +352,6 @@ body {
     will-change: transform, opacity, filter;
 }
 
-/* Página Índice General */
 .page-intro-indice .intro-item {
     animation: introIndiceReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     animation-delay: var(--delay, 0ms);
@@ -387,7 +362,6 @@ body {
     100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
-/* Página 1er Parcial */
 .page-intro-parcial-1 .intro-item {
     animation: introParcial1Reveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     animation-delay: var(--delay, 0ms);
@@ -398,7 +372,6 @@ body {
     100% { opacity: 1; transform: translateX(0) translateY(0); filter: blur(0); }
 }
 
-/* Página 2do Parcial */
 .page-intro-parcial-2 .intro-item {
     animation: introParcial2Reveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     animation-delay: var(--delay, 0ms);
@@ -409,7 +382,6 @@ body {
     100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
 }
 
-/* Página 3er Parcial */
 .page-intro-parcial-3 .intro-item {
     animation: introParcial3Reveal 0.68s cubic-bezier(0.19, 1, 0.22, 1) forwards;
     animation-delay: var(--delay, 0ms);
@@ -458,10 +430,10 @@ body {
     .intro-item,
     .svg-route-draw,
     .student-panel-enter,
-    .lane-flow-east-slow,
-    .lane-flow-east-fast,
-    .lane-flow-west-slow,
-    .lane-flow-west-fast {
+    .light-trail-east-1,
+    .light-trail-east-2,
+    .light-trail-west-1,
+    .light-trail-west-2 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;

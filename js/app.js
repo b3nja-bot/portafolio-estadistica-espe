@@ -1,5 +1,5 @@
 /**
- * CONTROLADOR DE PÁGINAS INDEPENDIENTES, NAVEGACIÓN INTUITIVA Y EFECTOS LIQUID GLASS
+ * CONTROLADOR DE PÁGINAS INDEPENDIENTES, GALERÍA DE TRANSPORTE Y EFECTOS LIQUID GLASS
  * Universidad de las Fuerzas Armadas ESPE — Estadística (NRC 36256)
  */
 
@@ -7,7 +7,7 @@
     "use strict";
 
     // =========================================================================
-    // 1. ILUMINACIÓN REFRACTIVA LOCALIZADA EN TARJETAS (SIN DISTORSIÓN)
+    // 1. ILUMINACIÓN REFRACTIVA LOCALIZADA EN TARJETAS
     // =========================================================================
     function initLocalizedLiquidCards() {
         const cards = document.querySelectorAll(".apple-card, .liquid-card, .liquid-subcard");
@@ -36,7 +36,65 @@
     }
 
     // =========================================================================
-    // 2. ANIMACIÓN DE CONTADORES NUMÉRICOS
+    // 2. GALERÍA FOTOGRÁFICA DE MEDIOS DE TRANSPORTE EN EL HERO
+    // =========================================================================
+    const HERO_SLIDES = [
+        {
+            tag: "Infraestructura Vial Costera",
+            title: "Corredores y Viaductos de Movilidad",
+            stat: "90% Submuestra Vial Activa (n = 90)"
+        },
+        {
+            tag: "Transporte Público e Intercantonal",
+            title: "Unidades de Transporte Estudiantil",
+            stat: "Factor Económico Promedio: 74.48%"
+        },
+        {
+            tag: "Flujo Vehicular Urbano",
+            title: "Parque Automotor y Desplazamiento Diario",
+            stat: "Índice de Recomendación: 60.44 / 100"
+        }
+    ];
+
+    let currentHeroSlide = 0;
+    let heroSlideTimer = null;
+
+    window.selectHeroSlide = function (index) {
+        currentHeroSlide = ((index % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length;
+        const imgs = document.querySelectorAll(".hero-slide-img");
+        const dots = document.querySelectorAll(".hero-slide-dot");
+        const tagEl = document.getElementById("hero-slide-tag");
+        const titleEl = document.getElementById("hero-slide-title");
+        const statEl = document.getElementById("hero-slide-stat");
+
+        imgs.forEach((img, i) => img.classList.toggle("active", i === currentHeroSlide));
+        dots.forEach((dot, i) => {
+            if (i === currentHeroSlide) {
+                dot.className = "hero-slide-dot w-6 h-1.5 rounded-full bg-emerald-400 transition-all";
+            } else {
+                dot.className = "hero-slide-dot w-2 h-1.5 rounded-full bg-white/45 hover:bg-white/80 transition-all";
+            }
+        });
+
+        const meta = HERO_SLIDES[currentHeroSlide];
+        if (tagEl) tagEl.textContent = meta.tag;
+        if (titleEl) titleEl.textContent = meta.title;
+        if (statEl) statEl.textContent = meta.stat;
+    };
+
+    window.nextHeroSlide = function () {
+        window.selectHeroSlide(currentHeroSlide + 1);
+    };
+
+    function initHeroCarousel() {
+        if (heroSlideTimer) clearInterval(heroSlideTimer);
+        heroSlideTimer = setInterval(() => {
+            window.nextHeroSlide();
+        }, 5200);
+    }
+
+    // =========================================================================
+    // 3. ANIMACIÓN DE CONTADORES NUMÉRICOS
     // =========================================================================
     function animateCounters(container) {
         const scope = container || document;
@@ -62,7 +120,7 @@
     }
 
     // =========================================================================
-    // 3. ANIMACIÓN DE INTRODUCCIÓN ESPECÍFICA SEGÚN LA PÁGINA VISITADA
+    // 4. ANIMACIÓN DE INTRODUCCIÓN ESPECÍFICA SEGÚN LA PÁGINA VISITADA
     // =========================================================================
     function triggerPageIntroAnimation(pageId) {
         const viewEl = document.getElementById("view-" + pageId);
@@ -94,7 +152,7 @@
     }
 
     // =========================================================================
-    // 4. CAMBIO DE PÁGINA COMPLETO (OCULTA HERO EN PARCIALES Y VA AL TOPE)
+    // 5. CAMBIO DE PÁGINA COMPLETO (OCULTA HERO EN PARCIALES Y VA AL TOPE)
     // =========================================================================
     window.goToPage = function (pageId, skipHistory) {
         const pages = ["indice", "parcial-1", "parcial-2", "parcial-3"];
@@ -111,7 +169,6 @@
             }
         });
 
-        // Actualizar estado de botones en la barra superior y móvil
         const navMap = {
             "indice": ["nav-btn-indice", "mob-btn-indice"],
             "parcial-1": ["nav-btn-p1", "mob-btn-p1"],
@@ -134,10 +191,8 @@
             if (mobEl) mobEl.className = isCurrent ? activeMobile : inactiveMobile;
         });
 
-        // Posicionar inmediatamente en la parte superior como una página nueva
         window.scrollTo({ top: 0, behavior: "instant" });
 
-        // Ejecutar animación de introducción de la página activa
         triggerPageIntroAnimation(validPage);
 
         if (!skipHistory && history.pushState) {
@@ -150,7 +205,7 @@
     };
 
     // =========================================================================
-    // 5. PESTAÑAS DE PROYECTOS INDIVIDUALES (5 INVESTIGADORES)
+    // 6. PESTAÑAS DE PROYECTOS INDIVIDUALES (5 INVESTIGADORES)
     // =========================================================================
     window.selectStudent = function (id) {
         const students = ["benjamin", "esteban", "ian", "isaac", "jeremy"];
@@ -175,7 +230,7 @@
     };
 
     // =========================================================================
-    // 6. MODAL DE VISUALIZACIÓN DE DOCUMENTOS PDF Y PANTALLA COMPLETA
+    // 7. MODAL DE VISUALIZACIÓN DE DOCUMENTOS PDF Y PANTALLA COMPLETA
     // =========================================================================
     window.openModalPdf = function (url, title) {
         const modal = document.getElementById("pdf-modal");
@@ -223,46 +278,6 @@
     });
 
     // =========================================================================
-    // 7. CARRUSEL ROTATIVO DE FOTOGRAFÍAS DE TRANSPORTE (HERO)
-    // =========================================================================
-    let currentSlide = 0;
-    let slideTimer = null;
-
-    window.setTransportSlide = function (index) {
-        const slides = document.querySelectorAll(".transport-slide");
-        const dots = document.querySelectorAll(".showcase-dot");
-        if (!slides.length) return;
-
-        currentSlide = ((index % slides.length) + slides.length) % slides.length;
-        slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-        dots.forEach((d, i) => {
-            d.className = i === currentSlide
-                ? "showcase-dot w-4 h-2 rounded-full bg-emerald-400 transition-all"
-                : "showcase-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all";
-        });
-    };
-
-    function initTransportCarousel() {
-        const container = document.getElementById("transport-showcase");
-        if (!container) return;
-
-        const startAuto = () => {
-            if (slideTimer) clearInterval(slideTimer);
-            slideTimer = setInterval(() => {
-                window.setTransportSlide(currentSlide + 1);
-            }, 5000);
-        };
-
-        container.addEventListener("pointerenter", () => {
-            if (slideTimer) clearInterval(slideTimer);
-        }, { passive: true });
-        container.addEventListener("pointerleave", startAuto, { passive: true });
-
-        window.setTransportSlide(0);
-        startAuto();
-    }
-
-    // =========================================================================
     // 8. INICIALIZACIÓN
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
@@ -271,7 +286,7 @@
         }
 
         initLocalizedLiquidCards();
-        initTransportCarousel();
+        initHeroCarousel();
 
         const hash = window.location.hash.replace("#", "");
         if (hash === "parcial-1" || hash === "videos" || hash === "informe-grupal" || hash === "proyectos-individuales") {
