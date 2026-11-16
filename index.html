@@ -7,16 +7,13 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Portafolio de Estadística | Universidad de las Fuerzas Armadas ESPE</title>
-    
-    <!-- Favicon institucional -->
+
     <link rel="icon" type="image/png" href="img/logo_espe.png">
-    
-    <!-- Google Fonts: Plus Jakarta Sans (Tipografía estilo Apple / Samsung) -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -24,1248 +21,1281 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                        mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
                     },
                     colors: {
                         brand: {
                             50: '#f0fdf7',
                             100: '#dcfce9',
                             500: '#00A86B',
-                            600: '#005C3E', // Verde oficial ESPE
+                            600: '#005C3E',
                             700: '#004830',
-                            800: '#0B2545', // Azul marino institucional ESPE
+                            800: '#0B2545',
                             900: '#061628',
                         }
-                    },
-                    boxShadow: {
-                        'apple': '0 8px 30px rgba(0, 0, 0, 0.05)',
-                        'apple-hover': '0 14px 40px rgba(0, 0, 0, 0.09)',
-                        'apple-glow': '0 0 25px rgba(0, 92, 62, 0.12)',
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Lucide Icons -->
+
     <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <style>
-        body {
-            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-            background-color: #F8FAFC;
-            color: #0F172A;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Fondo Minimalista con Temática de Transporte, Autos y Rutas */
-        .transport-bg {
-            background-color: #F8FAFC;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 92, 62, 0.07) 0%, transparent 60%),
-                radial-gradient(circle at 90% 20%, rgba(11, 37, 69, 0.06) 0%, transparent 45%),
-                radial-gradient(circle at 10% 40%, rgba(0, 168, 107, 0.04) 0%, transparent 40%),
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B2545' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' opacity='0.08'%3E%3Cpath d='M25 55 h14 l12 -16 h34 l14 16 h20 a6 6 0 0 1 6 6 v9 h-7 a10 10 0 0 0 -20 0 h-32 a10 10 0 0 0 -20 0 h-12 a5 5 0 0 1 -5 -5 v-5 a5 5 0 0 1 5 -5z'/%3E%3Ccircle cx='54' cy='70' r='5.5'/%3E%3Ccircle cx='101' cy='70' r='5.5'/%3E%3Cpath d='M48 39 h34' stroke-dasharray='2 2'/%3E%3Cpath d='M0 145 h180' stroke-dasharray='8 6' stroke-width='1.5' stroke='%23005C3E'/%3E%3Cpath d='M0 150 h180' opacity='0.4'/%3E%3Cpath d='M30 138 h32 a4 4 0 0 0 4 -4 v-18 a4 4 0 0 0 -4 -4 h-32 a4 4 0 0 0 -4 4 v18 a4 4 0 0 0 4 4z'/%3E%3Ccircle cx='38' cy='138' r='3'/%3E%3Ccircle cx='58' cy='138' r='3'/%3E%3Cpath d='M32 118 h28'/%3E%3Ccircle cx='152' cy='36' r='5' stroke='%23005C3E'/%3E%3Cpath d='M152 41 v8' stroke='%23005C3E'/%3E%3Ccircle cx='142' cy='105' r='7'/%3E%3Ccircle cx='166' cy='105' r='7'/%3E%3Cpath d='M142 105 l12 -12 h6 l6 12'/%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        /* Glassmorphism Claro Estilo Apple / macOS */
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-        }
-
-        .apple-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 1.25rem;
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .apple-card:hover {
-            transform: translateY(-2px);
-            border-color: #CBD5E1;
-            box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.08);
-        }
-
-        /* Píldora Activa */
-        .tab-active {
-            background: #005C3E !important;
-            color: #FFFFFF !important;
-            box-shadow: 0 4px 14px rgba(0, 92, 62, 0.25);
-        }
-
-        /* Línea de Carretera con Marcadores */
-        .road-divider {
-            height: 2px;
-            background: repeating-linear-gradient(to right, #94A3B8 0, #94A3B8 16px, transparent 16px, transparent 28px);
-        }
-
-        /* Scrollbar refinado */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F1F5F9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #005C3E;
-        }
-    </style>
+    <link rel="stylesheet" href="css/liquid-glass.css">
 </head>
-<body class="transport-bg min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+<body class="selection:bg-brand-600 selection:text-white">
 
-    <!-- BARRA DE NAVEGACIÓN SUPERIOR (Glassmorphism Claro) -->
-    <header class="sticky top-0 z-40 glass-nav px-4 lg:px-8 py-3.5 transition-all">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <!-- Identidad Institucional -->
-            <div class="flex items-center gap-3">
-                <a href="javascript:goToPage('indice')" class="flex items-center gap-3 group">
-                    <img src="img/logo_espe_oficial.png" alt="ESPE Logo" class="h-10 w-auto object-contain p-1 rounded-lg bg-white shadow-sm border border-slate-200 group-hover:scale-105 transition">
-                    <img src="img/logo_itin_header.jpg" alt="ITIN Logo" class="h-10 w-auto object-contain rounded-lg border border-slate-200 hidden sm:block">
+    <!-- SHADER WEBGL DE OCÉANO Y CICLO DIURNO (6 ESCENAS) -->
+    <canvas id="webgl_canvas" aria-hidden="true"></canvas>
+    <div class="ambient-scrim" aria-hidden="true"></div>
+    <div class="transport-grid-overlay" aria-hidden="true"></div>
+
+    <div class="app-shell">
+
+        <!-- BARRA DE NAVEGACIÓN SUPERIOR (LIQUID GLASS PRO) -->
+        <header class="sticky top-0 z-40 liquid-nav px-4 lg:px-8 py-3 transition-all">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <!-- Identidad Institucional -->
+                <a href="javascript:goToPage('indice')" class="flex items-center gap-3 group focus:outline-none">
+                    <img src="img/logo_espe_oficial.png" alt="ESPE Logo" class="h-10 w-auto object-contain p-1 rounded-xl bg-white/90 shadow-sm border border-slate-200/80 group-hover:scale-105 transition">
+                    <img src="img/logo_itin_header.jpg" alt="ITIN Logo" class="h-10 w-auto object-contain rounded-xl border border-slate-200/80 hidden sm:block">
                     <div>
-                        <span class="text-[11px] font-bold tracking-wider text-brand-600 uppercase block">Universidad de las Fuerzas Armadas ESPE</span>
-                        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-1.5">
-                            Portafolio de Estadística
-                            <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full font-mono">NRC 36256</span>
+                        <span class="text-[10px] font-bold tracking-wider text-brand-600 uppercase block font-mono">Universidad de las Fuerzas Armadas ESPE</span>
+                        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                            <span>Portafolio de Estadística</span>
+                            <span class="bg-emerald-50/90 text-emerald-800 border border-emerald-300/80 text-[10px] font-bold px-2 py-0.5 rounded-full font-mono">NRC 36256</span>
                         </h1>
                     </div>
                 </a>
+
+                <!-- Menú de Navegación por Páginas (Escritorio) -->
+                <nav class="hidden md:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100/70 border border-white/80" aria-label="Navegación Principal">
+                    <button onclick="goToPage('indice')" id="nav-btn-indice" class="px-3.5 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all tab-active">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i> Índice General
+                    </button>
+                    <button onclick="goToPage('parcial-1')" id="nav-btn-p1" class="px-3.5 py-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-all flex items-center gap-1.5 text-xs font-semibold">
+                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-emerald-600"></i> 1er Parcial
+                    </button>
+                    <button onclick="goToPage('parcial-2')" id="nav-btn-p2" class="px-3.5 py-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-all flex items-center gap-1.5 text-xs font-semibold">
+                        <i data-lucide="sigma" class="w-3.5 h-3.5 text-emerald-600"></i> 2do Parcial
+                    </button>
+                    <button onclick="goToPage('parcial-3')" id="nav-btn-p3" class="px-3.5 py-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-all flex items-center gap-1.5 text-xs font-semibold">
+                        <i data-lucide="trending-up" class="w-3.5 h-3.5 text-slate-500"></i> 3er Parcial
+                    </button>
+                </nav>
+
+                <!-- Botón Repositorio -->
+                <div class="flex items-center gap-2">
+                    <a href="https://github.com/b3nja-bot/portafolio-estadistica-espe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-sm">
+                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Repositorio</span>
+                    </a>
+                </div>
             </div>
 
-            <!-- Menú de Navegación por Páginas / Parciales -->
-            <nav class="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                <button onclick="goToPage('indice')" id="nav-btn-indice" class="px-3 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1.5 font-bold text-brand-700 bg-emerald-50/80">
-                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-600"></i> Índice General
+            <!-- Barra de Navegación Responsiva (Móvil / Tablet) -->
+            <nav class="flex md:hidden items-center gap-1 mt-2.5 pt-2 border-t border-slate-200/60" aria-label="Navegación Móvil">
+                <button onclick="goToPage('indice')" id="mob-btn-indice" class="flex-1 py-2 px-2 rounded-xl font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition-all tab-active">
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                    <span>Índice</span>
                 </button>
-                <button onclick="goToPage('parcial-1')" id="nav-btn-p1" class="px-3 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1.5">
-                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> 1er Parcial
+                <button onclick="goToPage('parcial-1')" id="mob-btn-p1" class="flex-1 py-2 px-2 rounded-xl text-slate-700 hover:bg-white/60 transition-all flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+                    <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+                    <span>1er Parcial</span>
                 </button>
-                <button onclick="goToPage('parcial-2')" id="nav-btn-p2" class="px-3 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1.5">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> 2do Parcial
+                <button onclick="goToPage('parcial-2')" id="mob-btn-p2" class="flex-1 py-2 px-2 rounded-xl text-slate-700 hover:bg-white/60 transition-all flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+                    <i data-lucide="sigma" class="w-3.5 h-3.5"></i>
+                    <span>2do Parcial</span>
                 </button>
-                <button onclick="goToPage('parcial-3')" id="nav-btn-p3" class="px-3 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1.5">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> 3er Parcial
+                <button onclick="goToPage('parcial-3')" id="mob-btn-p3" class="flex-1 py-2 px-2 rounded-xl text-slate-700 hover:bg-white/60 transition-all flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                    <span>3er Parcial</span>
                 </button>
             </nav>
+        </header>
 
-            <!-- Botón GitHub -->
-            <a href="https://github.com/b3nja-bot/portafolio-estadistica-espe" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition shadow-sm">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span class="hidden sm:inline">Repositorio</span>
-            </a>
-        </div>
-    </header>
+        <!-- ================================================================= -->
+        <!-- HERO SECTION INSTITUCIONAL CON LENTE LIQUID GLASS & OCEAN HUD     -->
+        <!-- ================================================================= -->
+        <section id="hero" class="relative pt-6 sm:pt-8 pb-4 px-4 lg:px-8 max-w-7xl mx-auto w-full">
 
-    <!-- ================================================================= -->
-    <!-- HERO SECTION INSTITUCIONAL (COMÚN Y PERMANENTE)                   -->
-    <!-- ================================================================= -->
-    <section id="hero" class="relative pt-10 sm:pt-14 pb-8 px-4 lg:px-8 max-w-7xl mx-auto w-full">
-        <div class="text-center max-w-4xl mx-auto relative z-10">
-            <!-- Tag Píldora de Movilidad -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold mb-5 shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <i data-lucide="car" class="w-4 h-4 text-brand-600"></i>
-                <span>Diagnóstico de Movilidad y Transporte Universitario • Campus Sangolquí</span>
-            </div>
+            <!-- Escenario Principal Liquid Glass Pro -->
+            <div id="hero-stage" class="hero-glass-stage p-5 sm:p-8 lg:p-10">
+                <!-- Lente WebGL Liquid Glass Localizado (Responde al deslizar el mouse en el Hero) -->
+                <canvas id="liquid_lens_canvas" aria-hidden="true"></canvas>
 
-            <!-- Título Principal -->
-            <h2 class="text-4xl sm:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.15] mb-5">
-                Portafolio Digital de <br class="hidden sm:inline">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-emerald-600 to-teal-700">
-                    Estadística Aplicada
-                </span>
-            </h2>
-
-            <!-- Subtítulo Explicativo -->
-            <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto mb-7">
-                Investigación estadística y análisis multivariante sobre el parque vehicular, transporte público, costos operativos y patrones de movilidad estudiantil en la <strong>Universidad de las Fuerzas Armadas ESPE</strong>.
-            </p>
-
-            <!-- Metadatos de la Cátedra -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-600 bg-white/95 backdrop-blur-sm border border-slate-200 px-5 py-2.5 rounded-2xl shadow-sm mb-8">
-                <span class="flex items-center gap-1.5 font-medium">
-                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-600"></i>
-                    Docente: <strong>Ing. Alexandra Elizabeth Escobar Méndez</strong>
-                </span>
-                <span class="text-slate-300">•</span>
-                <span class="flex items-center gap-1.5 font-medium">
-                    <i data-lucide="hash" class="w-3.5 h-3.5 text-brand-600"></i>
-                    NRC: <strong>36256</strong>
-                </span>
-                <span class="text-slate-300">•</span>
-                <span class="flex items-center gap-1.5 font-medium">
-                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-600"></i>
-                    Período: <strong>202651</strong>
-                </span>
-            </div>
-
-            <!-- Métricas Clave de Movilidad -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mb-6">
-                <div class="apple-card p-4 text-center bg-white/95">
-                    <div class="flex items-center justify-center gap-1 text-slate-400 mb-0.5">
-                        <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                <!-- Barra Superior de Control Atmosférico y Ciclo Horario de Transporte (6 Escenas WebGL) -->
+                <div class="relative z-10 ocean-hud-bar rounded-2xl px-3.5 py-2.5 mb-7 flex flex-col lg:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-start">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold">Ciclo Vial WebGL:</span>
+                            <span id="scene_name" class="text-[11px] font-mono font-bold text-white tracking-wider">MIDDAY — Flujo Intercampus</span>
+                        </div>
+                        <div class="flex items-center gap-2 lg:hidden">
+                            <span id="hud_pct" class="text-[10px] font-mono text-slate-300">022%</span>
+                        </div>
                     </div>
-                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight block">100</span>
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">Muestra Censada</span>
-                </div>
-                <div class="apple-card p-4 text-center border-emerald-300/80 bg-emerald-50/40">
-                    <div class="flex items-center justify-center gap-1 text-brand-600 mb-0.5">
-                        <i data-lucide="car-front" class="w-3.5 h-3.5"></i>
+
+                    <!-- Botones de las 6 Escenas del Ocean Shader -->
+                    <div class="flex items-center gap-1 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 justify-start lg:justify-center">
+                        <button type="button" onclick="window.OceanSceneController && window.OceanSceneController.setSceneByIndex(0, true)" class="scene-pill-btn">01 Matutino</button>
+                        <button type="button" onclick="window.OceanSceneController && window.OceanSceneController.setSceneByIndex(1, true)" class="scene-pill-btn active">02 Mediodía</button>
+                        <button type="button" onclick="window.OceanSceneController && window.OceanSceneController.setSceneByIndex(2, true)" class="scene-pill-btn">03 Vespertino</button>
+                        <button type="button" onclick="window.OceanSceneController && window.OceanSceneController.setSceneByIndex(3, true)" class="scene-pill-btn">04 Tormenta</button>
+                        <button type="button" onclick="window.OceanSceneController && window.OceanSceneController.setSceneByIndex(4, true)" class="scene-pill-btn">05 Nocturno</button>
+                        <button type="button" onclick="window.OceanSceneController && window.OceanSceneController.setSceneByIndex(5, true)" class="scene-pill-btn">06 Alba</button>
                     </div>
-                    <span class="text-2xl sm:text-3xl font-extrabold text-brand-600 tracking-tight block">90</span>
-                    <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider mt-0.5 block">Submuestra Positiva ($n$)</span>
-                </div>
-                <div class="apple-card p-4 text-center bg-white/95">
-                    <div class="flex items-center justify-center gap-1 text-slate-400 mb-0.5">
-                        <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+
+                    <!-- Barra de Progreso Horario -->
+                    <div class="hidden lg:flex items-center gap-2.5">
+                        <div class="w-24 h-1.5 bg-white/15 rounded-full overflow-hidden">
+                            <div id="prog_fill" class="h-full bg-emerald-400 transition-all duration-300" style="width: 22%;"></div>
+                        </div>
                     </div>
-                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight block">17</span>
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">Variables Analizadas</span>
                 </div>
-                <div class="apple-card p-4 text-center bg-white/95">
-                    <div class="flex items-center justify-center gap-1 text-slate-400 mb-0.5">
-                        <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+
+                <!-- Contenido Central del Hero -->
+                <div class="relative z-10 text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-emerald-300/90 text-emerald-950 text-xs font-semibold mb-4 shadow-sm">
+                        <i data-lucide="bus" class="w-4 h-4 text-brand-600"></i>
+                        <span>Diagnóstico de Movilidad y Transporte Universitario • Campus Matriz Sangolquí</span>
                     </div>
-                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight block">5</span>
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">Investigadores</span>
-                </div>
-            </div>
-        </div>
 
-        <!-- Tarjeta de los 5 Investigadores (Equipo Oficial en Orden Alfabético con Roles) -->
-        <div class="mt-8 max-w-5xl mx-auto apple-card p-5 sm:p-7 bg-white/95 backdrop-blur-sm">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                <div>
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="users" class="w-4 h-4 text-brand-600"></i>
-                        Equipo de Investigación
-                    </h3>
-                    <p class="text-[11px] text-slate-500">Estudiantes de la Carrera de Tecnologías de la Información (ESPE Matriz Sangolquí)</p>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 uppercase tracking-wider font-mono">5 Integrantes</span>
-            </div>
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.12] mb-4">
+                        Portafolio Digital de <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-800 via-brand-600 to-emerald-600">
+                            Estadística Aplicada
+                        </span>
+                    </h2>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition">
-                    <div class="w-6 h-6 rounded-lg bg-emerald-100 text-brand-600 font-bold flex items-center justify-center mb-1.5 text-xs">1</div>
-                    <span class="font-bold text-slate-900 block truncate">Cuichan Males</span>
-                    <span class="text-slate-600 block text-[11px]">Lenin Esteban</span>
-                    <span class="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
-                        <i data-lucide="git-commit" class="w-3 h-3 text-brand-600"></i> P6 (Viajes de pares)
-                    </span>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition">
-                    <div class="w-6 h-6 rounded-lg bg-emerald-100 text-brand-600 font-bold flex items-center justify-center mb-1.5 text-xs">2</div>
-                    <span class="font-bold text-slate-900 block truncate">Escobar Rivadeneira</span>
-                    <span class="text-slate-600 block text-[11px]">Ian Alfredo</span>
-                    <span class="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
-                        <i data-lucide="fuel" class="w-3 h-3 text-brand-600"></i> P3 (Gasto semestral)
-                    </span>
-                </div>
-                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-300 hover:border-emerald-400 transition shadow-sm">
-                    <div class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center mb-1.5 text-xs">3</div>
-                    <span class="font-bold text-slate-900 block truncate">López Aguilar</span>
-                    <span class="text-brand-700 font-semibold block text-[11px]">Christian Benjamín</span>
-                    <span class="text-[10px] text-emerald-800 font-medium mt-1 flex items-center gap-1">
-                        <i data-lucide="car" class="w-3 h-3 text-emerald-700"></i> P8 y P9 (Costo / Rec.)
-                    </span>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition">
-                    <div class="w-6 h-6 rounded-lg bg-emerald-100 text-brand-600 font-bold flex items-center justify-center mb-1.5 text-xs">4</div>
-                    <span class="font-bold text-slate-900 block truncate">Marquez Crespo</span>
-                    <span class="text-slate-600 block text-[11px]">Jeremy Joel</span>
-                    <span class="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
-                        <i data-lucide="gauge" class="w-3 h-3 text-brand-600"></i> P7 (Satisfacción)
-                    </span>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition">
-                    <div class="w-6 h-6 rounded-lg bg-emerald-100 text-brand-600 font-bold flex items-center justify-center mb-1.5 text-xs">5</div>
-                    <span class="font-bold text-slate-900 block truncate">Recalde Semblantes</span>
-                    <span class="text-slate-600 block text-[11px]">Isaac Eduardo</span>
-                    <span class="text-[10px] text-slate-500 mt-1 flex items-center gap-1">
-                        <i data-lucide="bus" class="w-3 h-3 text-brand-600"></i> P2 (Frecuencia viajes)
-                    </span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- LÍNEA DE CARRETERA MINIMALISTA DE TRANSICIÓN -->
-    <div class="max-w-7xl mx-auto px-4 lg:px-8 w-full">
-        <div class="road-divider my-4 opacity-75"></div>
-    </div>
-
-    <!-- ================================================================= -->
-    <!-- PÁGINA 1: ÍNDICE GENERAL DEL PORTAFOLIO (PRESENTACIÓN ACADÉMICA)  -->
-    <!-- ================================================================= -->
-    <section id="view-indice" class="page-view max-w-7xl mx-auto px-4 lg:px-8 py-6 w-full">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <span class="text-xs font-bold text-brand-600 uppercase tracking-widest flex items-center justify-center gap-1.5">
-                <i data-lucide="list-ordered" class="w-4 h-4"></i> Directorio Académico y Plan de Estudio
-            </span>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-1">Índice General del Portafolio</h3>
-            <p class="text-slate-600 text-xs sm:text-sm mt-2">
-                Seleccione cualquiera de los tres periodos de evaluación para desplazarse directamente a sus contenidos, informes y recursos.
-            </p>
-        </div>
-
-        <!-- Cuadrícula de los 3 Parciales (Tarjetas de Índice con Desplazamiento Directo) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            
-            <!-- TARJETA ÍNDICE: PRIMER PARCIAL (ACTIVO) -->
-            <div class="apple-card p-6 sm:p-7 flex flex-col justify-between border-2 border-emerald-500/80 bg-gradient-to-b from-emerald-50/40 via-white to-white shadow-lg shadow-emerald-950/5 relative overflow-hidden group">
-                <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl font-mono">
-                    Entregado • Activo
-                </div>
-
-                <div>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-brand-600 flex items-center justify-center mb-4">
-                        <i data-lucide="check-circle" class="w-5 h-5"></i>
-                    </div>
-                    
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 block font-mono">1er Período de Evaluación</span>
-                    <h4 class="text-xl font-extrabold text-slate-900 mt-0.5 mb-2">Primer Parcial</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-5">
-                        Estadística descriptiva univariante y multivariante sobre la movilidad de Sangolquí. Muestra censada de $N = 100$ y submuestra efectiva de $n = 90$ usuarios de transporte.
+                    <p class="text-sm sm:text-base text-slate-700 font-normal leading-relaxed max-w-3xl mx-auto mb-6">
+                        Estudio estadístico sobre el parque vehicular, rutas de transporte público, gasto operativo y patrones de desplazamiento estudiantil hacia la <strong>Universidad de las Fuerzas Armadas ESPE</strong>.
                     </p>
 
-                    <!-- Lista de Contenidos del 1er Parcial -->
-                    <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-700">
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-red-100 text-red-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1.1</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Videos Académicos</span>
-                                <span class="text-[11px] text-slate-500">Organizador gráfico de fórmulas y tutorial práctico de cálculo.</span>
-                            </div>
-                        </div>
+                    <!-- Metadatos Institucionales -->
+                    <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs text-slate-700 bg-white/85 backdrop-blur-md border border-white/90 px-5 py-2.5 rounded-2xl shadow-sm mb-7">
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-600"></i>
+                            Docente: <strong>Ing. Alexandra Elizabeth Escobar Méndez</strong>
+                        </span>
+                        <span class="text-slate-300 hidden sm:inline">|</span>
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <i data-lucide="hash" class="w-3.5 h-3.5 text-brand-600"></i>
+                            NRC: <strong>36256</strong>
+                        </span>
+                        <span class="text-slate-300 hidden sm:inline">|</span>
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-600"></i>
+                            Período: <strong>202651</strong>
+                        </span>
+                    </div>
 
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-blue-100 text-blue-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1.2</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Informe General de la Encuesta</span>
-                                <span class="text-[11px] text-slate-500">Informe grupal de 21 páginas con las 17 variables y bases CSV.</span>
+                    <!-- Indicadores Clave de Movilidad -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                        <div class="liquid-subcard rounded-2xl p-4 text-center">
+                            <div class="flex items-center justify-center text-slate-500 mb-1">
+                                <i data-lucide="users" class="w-4 h-4 text-brand-600"></i>
                             </div>
+                            <span data-count="100" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight block">100</span>
+                            <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider mt-0.5 block">Muestra Censada (N)</span>
                         </div>
-
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1.3</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Investigaciones Individuales</span>
-                                <span class="text-[11px] text-slate-500">5 estudiantes: Informes APA 7, manuales Jamovi y libros Excel.</span>
+                        <div class="liquid-subcard rounded-2xl p-4 text-center border-emerald-400/70 bg-emerald-50/55">
+                            <div class="flex items-center justify-center text-brand-600 mb-1">
+                                <i data-lucide="car-front" class="w-4 h-4"></i>
                             </div>
+                            <span data-count="90" class="text-2xl sm:text-3xl font-extrabold text-brand-600 tracking-tight block">90</span>
+                            <span class="text-[10px] font-bold text-emerald-900 uppercase tracking-wider mt-0.5 block">Submuestra Vial (n)</span>
+                        </div>
+                        <div class="liquid-subcard rounded-2xl p-4 text-center">
+                            <div class="flex items-center justify-center text-slate-500 mb-1">
+                                <i data-lucide="route" class="w-4 h-4 text-brand-600"></i>
+                            </div>
+                            <span data-count="17" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight block">17</span>
+                            <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider mt-0.5 block">Variables de Estudio</span>
+                        </div>
+                        <div class="liquid-subcard rounded-2xl p-4 text-center">
+                            <div class="flex items-center justify-center text-slate-500 mb-1">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-brand-600"></i>
+                            </div>
+                            <span data-count="5" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight block">5</span>
+                            <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider mt-0.5 block">Investigadores</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Botón de Entrada al 1er Parcial -->
-                <div class="pt-6 mt-6 border-t border-slate-100">
-                    <button onclick="goToPage('parcial-1')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-md shadow-emerald-950/10 group-hover:scale-[1.02]">
-                        <span>Entrar al Contenido del 1er Parcial</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
+                <!-- Equipo de Investigación y Variables de Transporte -->
+                <div class="relative z-10 mt-6 pt-6 border-t border-slate-200/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="network" class="w-4 h-4 text-brand-600"></i>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wider">Equipo de Investigación — Carrera de Tecnologías de la Información</h3>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 border border-slate-200 text-slate-700 font-mono">Orden Alfabético Oficial</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+                        <div onclick="goToPage('parcial-1'); setTimeout(() => selectStudent('esteban'), 150);" class="liquid-subcard cursor-pointer p-3 rounded-xl">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-700 font-bold flex items-center justify-center text-[10px] font-mono">01</span>
+                                <i data-lucide="git-commit" class="w-3.5 h-3.5 text-brand-600"></i>
+                            </div>
+                            <span class="font-bold text-slate-900 block truncate">Cuichan Males</span>
+                            <span class="text-slate-600 block text-[11px]">Lenin Esteban</span>
+                            <span class="text-[10px] text-slate-500 mt-1 block font-medium">P6: Viajes diarios de pares</span>
+                        </div>
+
+                        <div onclick="goToPage('parcial-1'); setTimeout(() => selectStudent('ian'), 150);" class="liquid-subcard cursor-pointer p-3 rounded-xl">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-700 font-bold flex items-center justify-center text-[10px] font-mono">02</span>
+                                <i data-lucide="fuel" class="w-3.5 h-3.5 text-brand-600"></i>
+                            </div>
+                            <span class="font-bold text-slate-900 block truncate">Escobar Rivadeneira</span>
+                            <span class="text-slate-600 block text-[11px]">Ian Alfredo</span>
+                            <span class="text-[10px] text-slate-500 mt-1 block font-medium">P3: Gasto semestral</span>
+                        </div>
+
+                        <div onclick="goToPage('parcial-1'); setTimeout(() => selectStudent('benjamin'), 150);" class="liquid-subcard cursor-pointer p-3 rounded-xl border-emerald-400/80 bg-emerald-50/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="w-5 h-5 rounded-md bg-brand-600 text-white font-bold flex items-center justify-center text-[10px] font-mono">03</span>
+                                <i data-lucide="car" class="w-3.5 h-3.5 text-brand-600"></i>
+                            </div>
+                            <span class="font-bold text-slate-900 block truncate">López Aguilar</span>
+                            <span class="text-brand-700 font-semibold block text-[11px]">Christian Benjamín</span>
+                            <span class="text-[10px] text-emerald-900 font-medium mt-1 block">P8 y P9: Costo y Recomendación</span>
+                        </div>
+
+                        <div onclick="goToPage('parcial-1'); setTimeout(() => selectStudent('jeremy'), 150);" class="liquid-subcard cursor-pointer p-3 rounded-xl">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-700 font-bold flex items-center justify-center text-[10px] font-mono">04</span>
+                                <i data-lucide="gauge" class="w-3.5 h-3.5 text-brand-600"></i>
+                            </div>
+                            <span class="font-bold text-slate-900 block truncate">Marquez Crespo</span>
+                            <span class="text-slate-600 block text-[11px]">Jeremy Joel</span>
+                            <span class="text-[10px] text-slate-500 mt-1 block font-medium">P7: Nivel de satisfacción</span>
+                        </div>
+
+                        <div onclick="goToPage('parcial-1'); setTimeout(() => selectStudent('isaac'), 150);" class="liquid-subcard cursor-pointer p-3 rounded-xl">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-700 font-bold flex items-center justify-center text-[10px] font-mono">05</span>
+                                <i data-lucide="bus" class="w-3.5 h-3.5 text-brand-600"></i>
+                            </div>
+                            <span class="font-bold text-slate-900 block truncate">Recalde Semblantes</span>
+                            <span class="text-slate-600 block text-[11px]">Isaac Eduardo</span>
+                            <span class="text-[10px] text-slate-500 mt-1 block font-medium">P2: Frecuencia de viajes</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- TARJETA ÍNDICE: SEGUNDO PARCIAL -->
-            <div class="apple-card p-6 sm:p-7 flex flex-col justify-between bg-white relative overflow-hidden group">
-                <div class="absolute top-0 right-0 bg-slate-200 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl font-mono">
-                    2do Bimestre
-                </div>
-
-                <div>
-                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center mb-4">
-                        <i data-lucide="clock" class="w-5 h-5"></i>
-                    </div>
-                    
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block font-mono">2do Período de Evaluación</span>
-                    <h4 class="text-xl font-extrabold text-slate-900 mt-0.5 mb-2">Segundo Parcial</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-5">
-                        Probabilidades axiomáticas, técnicas de conteo, teorema de Bayes y modelos de distribuciones de probabilidad discretas y continuas.
-                    </p>
-
-                    <!-- Lista de Contenidos del 2do Parcial -->
-                    <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-700">
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2.1</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Teoría de Probabilidades</span>
-                                <span class="text-[11px] text-slate-500">Espacios muestrales, eventos y reglas aditivas/multiplicativas.</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2.2</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Distribuciones Discretas</span>
-                                <span class="text-[11px] text-slate-500">Modelos Binomial, Hipergeométrico, Geométrico y Poisson.</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2.3</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Distribuciones Continuas</span>
-                                <span class="text-[11px] text-slate-500">Distribución Normal estándar, Exponencial y aplicaciones.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Botón de Entrada al 2do Parcial -->
-                <div class="pt-6 mt-6 border-t border-slate-100">
-                    <button onclick="goToPage('parcial-2')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-2 transition">
-                        <span>Ver Página del 2do Parcial</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
+        <!-- SEPARADOR DE CORREDOR VIAL ANIMADO -->
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 w-full my-1" aria-hidden="true">
+            <div class="road-pulse-track">
+                <div class="road-divider w-full"></div>
+                <div class="road-vehicle-marker absolute left-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-mono shadow-sm">
+                    <i data-lucide="navigation" class="w-3 h-3"></i>
+                    <span>RUTA ESPE-SANGOLQUÍ</span>
                 </div>
             </div>
-
-            <!-- TARJETA ÍNDICE: TERCER PARCIAL -->
-            <div class="apple-card p-6 sm:p-7 flex flex-col justify-between bg-white relative overflow-hidden group">
-                <div class="absolute top-0 right-0 bg-slate-200 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl font-mono">
-                    3er Bimestre
-                </div>
-
-                <div>
-                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center mb-4">
-                        <i data-lucide="clock" class="w-5 h-5"></i>
-                    </div>
-                    
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block font-mono">3er Período de Evaluación</span>
-                    <h4 class="text-xl font-extrabold text-slate-900 mt-0.5 mb-2">Tercer Parcial</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-5">
-                        Inferencia estadística, teoría de muestreo, contrastes de hipótesis paramétricas y modelos de regresión y correlación lineal.
-                    </p>
-
-                    <!-- Lista de Contenidos del 3er Parcial -->
-                    <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-700">
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3.1</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Estimación Muestral</span>
-                                <span class="text-[11px] text-slate-500">Intervalos de confianza para medias, varianzas y proporciones.</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3.2</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Pruebas de Hipótesis</span>
-                                <span class="text-[11px] text-slate-500">Ensayos de una y dos colas, errores tipo I y II, prueba t y ANOVA.</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3.3</span>
-                            <div>
-                                <span class="font-bold text-slate-900 block">Regresión y Correlación</span>
-                                <span class="text-[11px] text-slate-500">Ajuste de curvas por mínimos cuadrados y coeficientes $r$ y $R^2$.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Botón de Entrada al 3er Parcial -->
-                <div class="pt-6 mt-6 border-t border-slate-100">
-                    <button onclick="goToPage('parcial-3')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-2 transition">
-                        <span>Ver Página del 3er Parcial</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
         </div>
-    </section>
 
-    <!-- ================================================================= -->
-    <!-- PÁGINA 2: CONTENIDO COMPLETO DEL PRIMER PARCIAL                   -->
-    <!-- ================================================================= -->
-    <main id="view-parcial-1" class="page-view hidden space-y-12 pb-24 max-w-7xl mx-auto px-4 lg:px-8 w-full mt-2">
-        
-        <!-- BARRA DE NAVEGACIÓN Y SUB-ÍNDICE DEL 1ER PARCIAL (STICKY) -->
-        <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <button onclick="goToPage('indice')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
+        <!-- ================================================================= -->
+        <!-- PÁGINA 1: ÍNDICE GENERAL DEL PORTAFOLIO                           -->
+        <!-- ================================================================= -->
+        <section id="view-indice" class="page-view max-w-7xl mx-auto px-4 lg:px-8 py-5 w-full">
+
+            <!-- Banner de Introducción Cinética: Red Troncal de Transporte -->
+            <div class="intro-item liquid-card p-5 sm:p-6 mb-7 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-left">
+                    <span class="text-[11px] font-bold text-brand-600 uppercase tracking-widest font-mono flex items-center gap-1.5">
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i> Estructura Curricular del Estudio de Movilidad
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight mt-0.5">Índice General por Períodos de Evaluación</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                        Acceda a los entregables técnicos, modelos probabilísticos y bases de datos de transporte universitario.
+                    </p>
+                </div>
+
+                <!-- Esquema Vectorial Animado de Red Vial -->
+                <div class="w-full md:w-72 h-16 bg-slate-900/90 rounded-2xl p-3 flex items-center justify-center border border-slate-700/70 shrink-0">
+                    <svg viewBox="0 0 260 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 34 C65 34, 85 14, 130 24 C175 34, 195 14, 248 16" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="4 4"/>
+                        <path class="svg-route-draw" d="M12 34 C65 34, 85 14, 130 24 C175 34, 195 14, 248 16" stroke="#00A86B" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="12" cy="34" r="4.5" fill="#00A86B"/>
+                        <circle cx="130" cy="24" r="4.5" fill="#38BDF8"/>
+                        <circle cx="248" cy="16" r="4.5" fill="#F59E0B"/>
+                        <text x="12" y="45" fill="#94A3B8" font-size="7" font-family="Space Mono">PARCIAL 1</text>
+                        <text x="110" y="42" fill="#94A3B8" font-size="7" font-family="Space Mono">PARCIAL 2</text>
+                        <text x="210" y="34" fill="#94A3B8" font-size="7" font-family="Space Mono">PARCIAL 3</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de los 3 Parciales -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- TARJETA ÍNDICE: PRIMER PARCIAL -->
+                <div class="intro-item apple-card p-6 sm:p-7 flex flex-col justify-between border-2 border-emerald-500/70 relative group">
+                    <div class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl font-mono">
+                        Entregado • Activo
+                    </div>
+
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-100/90 text-brand-600 flex items-center justify-center mb-4 border border-emerald-200">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        </div>
+
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 block font-mono">1er Período de Evaluación</span>
+                        <h4 class="text-xl font-extrabold text-slate-900 mt-0.5 mb-2">Primer Parcial</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-5">
+                            Estadística descriptiva univariante y multivariante sobre la movilidad en Sangolquí. Muestra censada de <i>N</i> = 100 y submuestra efectiva de <i>n</i> = 90 usuarios de transporte.
+                        </p>
+
+                        <div class="space-y-2.5 pt-3 border-t border-slate-200/70 text-xs text-slate-700">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-red-100 text-red-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">1.1</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Videos Académicos</span>
+                                    <span class="text-[11px] text-slate-500">Organizador gráfico de fórmulas y resolución práctica.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-blue-100 text-blue-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">1.2</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Informe General de la Encuesta</span>
+                                    <span class="text-[11px] text-slate-500">Documento consolidado de 35 páginas con las 17 variables y CSV.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-emerald-100 text-brand-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">1.3</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Investigaciones Individuales</span>
+                                    <span class="text-[11px] text-slate-500">5 investigadores: Informes APA 7, manuales Jamovi y libros Excel.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-200/70">
+                        <button onclick="goToPage('parcial-1')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-md">
+                            <span>Abrir Contenido del 1er Parcial</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TARJETA ÍNDICE: SEGUNDO PARCIAL -->
+                <div class="intro-item apple-card p-6 sm:p-7 flex flex-col justify-between border-2 border-emerald-500/70 relative group">
+                    <div class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl font-mono">
+                        2do Bimestre • V2
+                    </div>
+
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-100/90 text-brand-600 flex items-center justify-center mb-4 border border-emerald-200">
+                            <i data-lucide="sigma" class="w-5 h-5"></i>
+                        </div>
+
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 block font-mono">2do Período de Evaluación</span>
+                        <h4 class="text-xl font-extrabold text-slate-900 mt-0.5 mb-2">Segundo Parcial</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-5">
+                            Modelado de distribuciones probabilísticas discretas y continuas (Variables P8 y P9) y determinación del tamaño óptimo de muestra (<i>n</i> = 26).
+                        </p>
+
+                        <div class="space-y-2.5 pt-3 border-t border-slate-200/70 text-xs text-slate-700">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-emerald-100 text-brand-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">2.1</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Distribuciones Probabilísticas (P8 y P9)</span>
+                                    <span class="text-[11px] text-slate-500">Binomial, Hipergeométrica, Poisson, Uniforme, Normal y Exponencial.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-emerald-100 text-brand-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">2.2</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Determinación de la Muestra (<i>N</i> = 100)</span>
+                                    <span class="text-[11px] text-slate-500">Análisis de sensibilidad (90%, 95%, 99%) y validación muestral.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-emerald-100 text-brand-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">2.3</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Trabajo Individual — Benjamín López</span>
+                                    <span class="text-[11px] text-slate-500">Informe V2 en PDF y repositorio compartido en Google Drive.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-200/70">
+                        <button onclick="goToPage('parcial-2')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-md">
+                            <span>Abrir Contenido del 2do Parcial</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TARJETA ÍNDICE: TERCER PARCIAL -->
+                <div class="intro-item apple-card p-6 sm:p-7 flex flex-col justify-between relative group">
+                    <div class="absolute top-0 right-0 bg-slate-200 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl font-mono">
+                        3er Bimestre
+                    </div>
+
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4 border border-slate-200">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block font-mono">3er Período de Evaluación</span>
+                        <h4 class="text-xl font-extrabold text-slate-900 mt-0.5 mb-2">Tercer Parcial</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-5">
+                            Inferencia estadística aplicada al transporte, intervalos de confianza, pruebas de hipótesis paramétricas y regresión lineal.
+                        </p>
+
+                        <div class="space-y-2.5 pt-3 border-t border-slate-200/70 text-xs text-slate-700">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">3.1</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Estimación Muestral</span>
+                                    <span class="text-[11px] text-slate-500">Intervalos de confianza para medias, varianzas y proporciones.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">3.2</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Pruebas de Hipótesis</span>
+                                    <span class="text-[11px] text-slate-500">Contrastes paramétricos de una y dos colas, prueba t y ANOVA.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">3.3</span>
+                                <div>
+                                    <span class="font-bold text-slate-900 block">Regresión y Correlación</span>
+                                    <span class="text-[11px] text-slate-500">Mínimos cuadrados y coeficientes de determinación lineal.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-200/70">
+                        <button onclick="goToPage('parcial-3')" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                            <span>Ver Planificación del 3er Parcial</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 2: CONTENIDO COMPLETO DEL PRIMER PARCIAL                   -->
+        <!-- ================================================================= -->
+        <main id="view-parcial-1" class="page-view hidden space-y-10 pb-20 max-w-7xl mx-auto px-4 lg:px-8 w-full mt-2">
+
+            <!-- SUB-BARRA DE NAVEGACIÓN DEL 1ER PARCIAL -->
+            <div class="sticky top-16 z-30 liquid-subnav p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="goToPage('indice')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Índice General</span>
+                    </button>
+                    <span class="text-slate-300 hidden sm:inline">|</span>
+                    <span class="text-xs font-bold text-brand-700 hidden sm:flex items-center gap-1.5">
+                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-emerald-600"></i> Primer Parcial — Estadística Descriptiva de Movilidad
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-xs font-semibold">
+                    <a href="#videos" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-1">
+                        <i data-lucide="video" class="w-3.5 h-3.5 text-red-600"></i>
+                        <span>1.1 Videos</span>
+                    </a>
+                    <a href="#informe-grupal" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-1">
+                        <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-blue-600"></i>
+                        <span>1.2 Informe Grupal</span>
+                    </a>
+                    <a href="#proyectos-individuales" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-1">
+                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5 text-brand-600"></i>
+                        <span>1.3 Individuales</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Banner de Introducción del 1er Parcial (Telemetría de Flujo Vehicular) -->
+            <div class="intro-item liquid-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-600 block">Módulo 01 • Análisis Descriptivo y Frecuencias</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Caracterización del Flujo de Transporte Estudiantil</h3>
+                    <p class="text-xs text-slate-600 mt-1">Evaluación paramétrica sobre <i>N</i> = 100 encuestados y <i>n</i> = 90 usuarios activos de medios de transporte.</p>
+                </div>
+                <div class="w-full md:w-72 h-14 bg-slate-900/90 rounded-2xl p-2.5 flex items-center justify-center border border-slate-700/70 shrink-0">
+                    <svg viewBox="0 0 260 44" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="10" y1="28" x2="250" y2="28" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                        <path class="svg-route-draw" d="M12 28 L60 28 L75 14 L110 34 L145 12 L180 28 L248 28" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="200" y="16" width="28" height="10" rx="2" fill="#00A86B"/>
+                        <circle cx="206" cy="28" r="2.5" fill="#FFF"/>
+                        <circle cx="222" cy="28" r="2.5" fill="#FFF"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 1.1 VIDEOS ACADÉMICOS -->
+            <section id="videos" class="intro-item scroll-mt-28">
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-5">
+                    <div>
+                        <span class="text-xs font-bold text-red-700 uppercase tracking-widest font-mono">Sección 1.1</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 mt-0.5">
+                            <i data-lucide="youtube" class="w-6 h-6 text-red-600"></i>
+                            Videos Académicos del 1er Parcial
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Video 1: Informativo -->
+                    <div class="apple-card p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200 flex items-center gap-1.5">
+                                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Video 1: Informativo
+                                </span>
+                                <span class="text-xs text-slate-500 font-mono">Síntesis de Fórmulas</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">Organizador Gráfico de Temas y Fórmulas</h4>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Exposición del equipo sobre las fórmulas de estadígrafos para datos no agrupados, interpolación agrupada y medidas de dispersión y forma.
+                            </p>
+                        </div>
+
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/hFeQ6I-r05A" title="Video Informativo - Estadística ESPE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+                            <span class="text-slate-600 font-medium">Expositores: 5 Integrantes</span>
+                            <a href="https://youtu.be/hFeQ6I-r05A" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700 font-bold flex items-center gap-1">
+                                Abrir en YouTube <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 2: Educativo -->
+                    <div class="apple-card p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1.5">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Video 2: Educativo / Tutorial
+                                </span>
+                                <span class="text-xs text-slate-500 font-mono">Resolución Práctica</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">Tutorial de Ejercicio Práctico con Datos de Movilidad</h4>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                                Desarrollo paso a paso de un ejercicio práctico con observaciones reales de la encuesta de transporte y cálculo algebraico de parámetros.
+                            </p>
+                        </div>
+
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/2n95KK2AuXs" title="Video Educativo - Estadística ESPE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
+                            <span class="text-slate-600 font-medium">Datos: Muestra Real de Transporte</span>
+                            <a href="https://youtu.be/2n95KK2AuXs" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700 font-bold flex items-center gap-1">
+                                Abrir en YouTube <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.2 INFORME GENERAL DE LA ENCUESTA (PROYECTO GRUPAL) -->
+            <section id="informe-grupal" class="intro-item scroll-mt-28">
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-5">
+                    <div>
+                        <span class="text-xs font-bold text-blue-700 uppercase tracking-widest font-mono">Sección 1.2</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 mt-0.5">
+                            <i data-lucide="file-check-2" class="w-6 h-6 text-brand-600"></i>
+                            Informe General de la Encuesta (Proyecto Grupal)
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Panel de Detalles y Descargas -->
+                    <div class="lg:col-span-5 apple-card p-6 space-y-5">
+                        <div>
+                            <span class="text-[11px] font-bold text-brand-600 uppercase tracking-wider block font-mono">Documento Oficial Consolidado</span>
+                            <h4 class="text-xl font-extrabold text-slate-900 mt-0.5">Informe_General_Encuesta.pdf</h4>
+                            <p class="text-xs text-slate-500 mt-1">35 Páginas • Fórmulas y Proceso de Reemplazo • Formato APA 7ma Edición</p>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-slate-700 leading-relaxed bg-white/75 p-4 rounded-xl border border-slate-200/80">
+                            <p class="font-bold text-slate-900">Contenido del informe:</p>
+                            <ul class="space-y-1.5 list-disc pl-4 text-slate-600">
+                                <li><strong>Carátula e Introducción:</strong> Contexto vial del cantón Rumiñahui y objetivos.</li>
+                                <li><strong>Variables Demográficas (1 a 8):</strong> Evaluadas sobre <i>N</i> = 100 estudiantes.</li>
+                                <li><strong>Variable Filtro (9):</strong> Uso habitual de transporte (90 Sí, 10 No).</li>
+                                <li><strong>Variables de Movilidad (10 a 17):</strong> Evaluadas sobre la submuestra <i>n</i> = 90.</li>
+                                <li><strong>Cierre:</strong> Conclusiones técnicas y recomendaciones viales.</li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+                            <button onclick="openModalPdf('docs/grupal/Informe_General_Encuesta.pdf', 'Informe General de la Encuesta (Grupal - 35 Páginas)')" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                                <i data-lucide="eye" class="w-4 h-4"></i> Ver en Pantalla Completa
+                            </button>
+                            <a href="docs/grupal/Informe_General_Encuesta.pdf" download class="py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                                <i data-lucide="download" class="w-4 h-4"></i> Descargar PDF
+                            </a>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200/70">
+                            <span class="text-xs font-bold text-slate-800 block mb-2">Bases de Datos de Movilidad:</span>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <a href="docs/grupal/respuestas_crudas.csv" download class="px-3 py-1.5 rounded-lg bg-white/85 hover:bg-white border border-slate-200 text-slate-700 transition flex items-center gap-1.5 font-semibold">
+                                    <i data-lucide="table" class="w-3.5 h-3.5 text-brand-600"></i> Respuestas Crudas (.csv)
+                                </a>
+                                <a href="docs/grupal/datos_jamovi.csv" download class="px-3 py-1.5 rounded-lg bg-white/85 hover:bg-white border border-slate-200 text-slate-700 transition flex items-center gap-1.5 font-semibold">
+                                    <i data-lucide="database" class="w-3.5 h-3.5 text-brand-600"></i> Datos Jamovi General (.csv)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visor PDF Integrado -->
+                    <div class="lg:col-span-7 apple-card p-3">
+                        <div class="flex items-center justify-between px-3 py-2 bg-white/80 rounded-xl mb-2 text-xs font-semibold text-slate-700 border border-slate-200/60">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i>
+                                Visor de Documento Integrado
+                            </span>
+                            <button onclick="toggleFullscreenIframe('grupal-frame')" class="text-slate-600 hover:text-slate-950 transition flex items-center gap-1 font-bold">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Expandir
+                            </button>
+                        </div>
+                        <div class="w-full h-[520px] rounded-xl overflow-hidden border border-slate-200 bg-white">
+                            <iframe id="grupal-frame" src="docs/grupal/Informe_General_Encuesta.pdf#toolbar=1" class="w-full h-full" frameborder="0" title="Informe General PDF"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.3 PROYECTOS INDIVIDUALES (5 INTEGRANTES) -->
+            <section id="proyectos-individuales" class="intro-item scroll-mt-28">
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-5">
+                    <div>
+                        <span class="text-xs font-bold text-brand-700 uppercase tracking-widest font-mono">Sección 1.3</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 mt-0.5">
+                            <i data-lucide="folder-git-2" class="w-6 h-6 text-brand-600"></i>
+                            Proyectos Individuales de Investigación
+                        </h3>
+                    </div>
+                </div>
+
+                <!-- Selector de Estudiantes -->
+                <div class="flex overflow-x-auto gap-2 pb-2 mb-5 no-scrollbar">
+                    <button onclick="selectStudent('benjamin')" id="tab-benjamin" class="student-tab px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 tab-active flex items-center gap-1.5">
+                        <i data-lucide="car" class="w-3.5 h-3.5"></i> Christian Benjamín López
+                    </button>
+                    <button onclick="selectStudent('esteban')" id="tab-esteban" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-slate-200/90 text-slate-700 hover:bg-white flex items-center gap-1.5">
+                        <i data-lucide="git-commit" class="w-3.5 h-3.5"></i> Lenin Esteban Cuichan
+                    </button>
+                    <button onclick="selectStudent('ian')" id="tab-ian" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-slate-200/90 text-slate-700 hover:bg-white flex items-center gap-1.5">
+                        <i data-lucide="fuel" class="w-3.5 h-3.5"></i> Ian Alfredo Escobar
+                    </button>
+                    <button onclick="selectStudent('isaac')" id="tab-isaac" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-slate-200/90 text-slate-700 hover:bg-white flex items-center gap-1.5">
+                        <i data-lucide="bus" class="w-3.5 h-3.5"></i> Isaac Eduardo Recalde
+                    </button>
+                    <button onclick="selectStudent('jeremy')" id="tab-jeremy" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-slate-200/90 text-slate-700 hover:bg-white flex items-center gap-1.5">
+                        <i data-lucide="gauge" class="w-3.5 h-3.5"></i> Jeremy Joel Marquez
+                    </button>
+                </div>
+
+                <!-- ESTUDIANTE 1: CHRISTIAN BENJAMÍN LÓPEZ AGUILAR -->
+                <div id="content-benjamin" class="student-content apple-card p-6 sm:p-8">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] font-mono font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">NRC: 36256</span>
+                                <span class="text-xs text-slate-600 font-medium">Tecnologías de la Información</span>
+                            </div>
+                            <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Christian Benjamín López Aguilar</h4>
+                            <p class="text-xs sm:text-sm text-brand-600 font-semibold mt-0.5 flex items-center gap-1.5">
+                                <i data-lucide="car" class="w-4 h-4"></i>
+                                Variables Asignadas: <strong>Pregunta 8 (Factor Económico / Costo %)</strong> y <strong>Pregunta 9 (Recomendación 1-100)</strong>
+                            </p>
+                        </div>
+                        <div class="text-xs text-slate-600 lg:text-right bg-white/80 p-3 rounded-xl border border-slate-200/80">
+                            <span class="block">Submuestra Depurada: <strong><i>n</i> = 90 observaciones</strong></span>
+                            <span class="block">Tratamiento: No Agrupados y Agrupados (<i>k</i> = 7)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase tracking-wider block font-mono">Informe Académico</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_Lopez_Christian.pdf</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    25 páginas bajo norma APA 7ma ed. Matrices de 90 observaciones, desviaciones cuadráticas y cuárticas, estadígrafos y tablas agrupadas (<i>k</i> = 7).
+                                </p>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/benjamin_lopez/Trabajo_Individual_Lopez_Christian.pdf', 'Informe Individual - Christian López')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/benjamin_lopez/Trabajo_Individual_Lopez_Christian.pdf" download class="py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider block font-mono">Manual de Software</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_Excel_Jamovi_Lopez_Christian.pdf</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    Procedimiento de configuración en Jamovi, formulación nativa en Microsoft Excel (rango <code>B5:B94</code>) y contraste de parámetros.
+                                </p>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/benjamin_lopez/Manual_Excel_Jamovi_Lopez_Christian.pdf', 'Manual Excel y Jamovi - Christian López')" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                </button>
+                                <a href="docs/individuales/benjamin_lopez/Manual_Excel_Jamovi_Lopez_Christian.pdf" download class="py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block font-mono">Libro de Cálculo y Datos</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_P8_P9_Lopez_Christian.xlsx</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    5 hojas de cálculo institucionales con fórmulas dinámicas, sumatorias de potencias y tablas de frecuencias agrupadas.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2 pt-3 border-t border-slate-200/80">
+                                <a href="docs/individuales/benjamin_lopez/Trabajo_Individual_P8_P9_Lopez_Christian.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+                                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Descargar Excel (.xlsx)
+                                </a>
+                                <a href="docs/individuales/benjamin_lopez/datos_jamovi_individual.csv" download class="w-full py-1.5 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="database" class="w-3.5 h-3.5"></i> CSV Jamovi Individual (90 filas)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTUDIANTE 2: ESTEBAN CUICHAN -->
+                <div id="content-esteban" class="student-content apple-card p-6 sm:p-8 hidden">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
+                                <span class="text-xs text-slate-600 font-medium">Tecnologías de la Información</span>
+                            </div>
+                            <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Cuichan Males Lenin Esteban</h4>
+                            <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
+                                <i data-lucide="git-commit" class="w-4 h-4"></i>
+                                Variable Asignada: <strong>Pregunta 6 (Estimación de viajes diarios de pares)</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="liquid-subcard p-4 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
+                                <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_InformeIndv_Cuichan_Esteban</h5>
+                            </div>
+                            <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/esteban_cuichan/Parcial1_InformeIndv_Cuichan_Esteban_36256.pdf', 'Informe Individual - Esteban Cuichan')" class="py-1.5 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/esteban_cuichan/Parcial1_InformeIndv_Cuichan_Esteban_36256.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-4 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Software</span>
+                                <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_ManualSoftware_Cuichan_Esteban</h5>
+                            </div>
+                            <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/esteban_cuichan/Parcial1_ManualSoftware_Cuichan_Esteban_Pregunta6_36256.pdf', 'Manual Software - Esteban Cuichan')" class="py-1.5 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/esteban_cuichan/Parcial1_ManualSoftware_Cuichan_Esteban_Pregunta6_36256.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-4 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
+                                <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_EXCEL_Cuichan_Esteban</h5>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200/80">
+                                <a href="docs/individuales/esteban_cuichan/Parcial1_EXCEL_Cuichan_Esteban_Pregunta6_36256.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-4 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-purple-700 uppercase block font-mono">Archivo Jamovi</span>
+                                <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_JAMOVI_Cuichan_Esteban.omv</h5>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200/80">
+                                <a href="docs/individuales/esteban_cuichan/Parcial1_JAMOVI_Cuichan_Esteban_36256.omv" download class="w-full py-2 px-3 rounded-lg bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-purple-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar OMV
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTUDIANTE 3: IAN ESCOBAR -->
+                <div id="content-ian" class="student-content apple-card p-6 sm:p-8 hidden">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
+                                <span class="text-xs text-slate-600 font-medium">Tecnologías de la Información</span>
+                            </div>
+                            <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Escobar Rivadeneira Ian Alfredo</h4>
+                            <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
+                                <i data-lucide="fuel" class="w-4 h-4"></i>
+                                Variable Asignada: <strong>Pregunta 3 (Gasto semestral estimado en transporte)</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_Escobar_Ian.pdf</h5>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/ian_escobar/Trabajo_Individual_Escobar_Ian.pdf', 'Trabajo Individual - Ian Escobar')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/ian_escobar/Trabajo_Individual_Escobar_Ian.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Software</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_Excel_Jamovi_Escobar_Ian.pdf</h5>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/ian_escobar/Manual_Excel_Jamovi_Escobar_Ian.pdf', 'Manual Software - Ian Escobar')" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                </button>
+                                <a href="docs/individuales/ian_escobar/Manual_Excel_Jamovi_Escobar_Ian.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_P3_Escobar_Ian.xlsx</h5>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200/80">
+                                <a href="docs/individuales/ian_escobar/Trabajo_Individual_P3_Escobar_Ian.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTUDIANTE 4: ISAAC RECALDE -->
+                <div id="content-isaac" class="student-content apple-card p-6 sm:p-8 hidden">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
+                                <span class="text-xs text-slate-600 font-medium">Tecnologías de la Información</span>
+                            </div>
+                            <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Recalde Semblantes Isaac Eduardo</h4>
+                            <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
+                                <i data-lucide="bus" class="w-4 h-4"></i>
+                                Variable Asignada: <strong>Pregunta 2 (Frecuencia semanal de viajes universitarios)</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">TrabajoIndividual_IsaacRecalde.pdf</h5>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/isaac_recalde/TrabajoIndividual_IsaacRecalde.pdf', 'Trabajo Individual - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/isaac_recalde/TrabajoIndividual_IsaacRecalde.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Jamovi</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_Jamovi_IsaacRecalde_2.pdf</h5>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/isaac_recalde/Manual_Jamovi_IsaacRecalde_2.pdf', 'Manual Jamovi - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                </button>
+                                <a href="docs/individuales/isaac_recalde/Manual_Jamovi_IsaacRecalde_2.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Isaac_Recalde_Pregunta2.xlsx</h5>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200/80">
+                                <a href="docs/individuales/isaac_recalde/Isaac_Recalde_Pregunta2.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTUDIANTE 5: JEREMY MARQUEZ -->
+                <div id="content-jeremy" class="student-content apple-card p-6 sm:p-8 hidden">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
+                                <span class="text-xs text-slate-600 font-medium">Tecnologías de la Información</span>
+                            </div>
+                            <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Marquez Crespo Jeremy Joel</h4>
+                            <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
+                                <i data-lucide="gauge" class="w-4 h-4"></i>
+                                Variable Asignada: <strong>Pregunta 7 (Nivel de satisfacción con el transporte)</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_individual_Jeremy_Marquez</h5>
+                            </div>
+                            <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/jeremy_marquez/Trabajo_individual_Jeremy_Marquez.pdf', 'Informe Individual - Jeremy Marquez')" class="py-2 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/jeremy_marquez/Trabajo_individual_Jeremy_Marquez.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Software</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_EXCEL_JAMOVI_Jeremy_Marquez</h5>
+                            </div>
+                            <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/jeremy_marquez/Manual_EXCEL_JAMOVI_Jeremy_Marquez.pdf', 'Manual Software - Jeremy Marquez')" class="py-2 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/jeremy_marquez/Manual_EXCEL_JAMOVI_Jeremy_Marquez.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Excel_satisfaccion_P7.xlsx</h5>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200/80">
+                                <a href="docs/individuales/jeremy_marquez/Excel_satisfaccion_P7.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 3: SEGUNDO PARCIAL (MUESTREO Y DISTRIBUCIONES)             -->
+        <!-- ================================================================= -->
+        <main id="view-parcial-2" class="page-view hidden space-y-10 pb-20 max-w-7xl mx-auto px-4 lg:px-8 w-full mt-2">
+
+            <!-- SUB-BARRA DE NAVEGACIÓN DEL 2DO PARCIAL -->
+            <div class="sticky top-16 z-30 liquid-subnav p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="goToPage('indice')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Índice General</span>
+                    </button>
+                    <span class="text-slate-300 hidden sm:inline">|</span>
+                    <span class="text-xs font-bold text-brand-700 hidden sm:flex items-center gap-1.5">
+                        <i data-lucide="sigma" class="w-3.5 h-3.5 text-emerald-600"></i> Segundo Parcial (Versión 2)
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                    <a href="#p2-muestra" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-brand-700 hover:bg-emerald-100 transition">1. Tamaño de Muestra</a>
+                    <a href="#p2-individuales" class="px-2.5 py-1.5 rounded-lg bg-white/80 text-slate-700 hover:bg-white transition">2. Trabajo Individual (Benjamín López)</a>
+                    <a href="https://drive.google.com/drive/folders/1azbyh1LgMzoPaU4QiJADCSQ65Dbj0RkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition flex items-center gap-1">
+                        <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Drive Proyecto
+                    </a>
+                </div>
+            </div>
+
+            <!-- Banner de Introducción del 2do Parcial (Curva Normal y Muestreo de Rutas) -->
+            <div class="intro-item liquid-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-600 block">Módulo 02 • Modelos Probabilísticos y Muestreo</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Distribuciones de Probabilidad Aplicadas al Transporte</h3>
+                    <p class="text-xs text-slate-600 mt-1">Modelado discreto y continuo de costos y recomendación vial con cálculo de muestra finita (<i>n</i> = 26).</p>
+                </div>
+                <div class="w-full md:w-72 h-14 bg-slate-900/90 rounded-2xl p-2.5 flex items-center justify-center border border-slate-700/70 shrink-0">
+                    <svg viewBox="0 0 260 44" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="12" y1="36" x2="248" y2="36" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <line x1="130" y1="6" x2="130" y2="36" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 2"/>
+                        <path class="svg-route-draw" d="M16 35 C65 35, 95 7, 130 7 C165 7, 195 35, 244 35" stroke="#00A86B" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="130" cy="7" r="3.5" fill="#F59E0B"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: TAMAÑO DE MUESTRA Y MODELOS PROBABILÍSTICOS -->
+            <section id="p2-muestra" class="intro-item scroll-mt-32">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-brand-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="sigma" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">1. Determinación de Muestra Óptima y Probabilidades</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Fórmula para población finita (<i>N</i> = 100) y análisis probabilístico aplicado</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="apple-card p-6 border-2 border-emerald-500/70">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 font-mono">Escenario Seleccionado</span>
+                        <h4 class="text-3xl font-extrabold text-slate-900 mt-1 mb-2"><i>n</i> = 26 <span class="text-sm font-semibold text-slate-500">estudiantes</span></h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Con <i>N</i> = 100, nivel de confianza del <strong>95% (<i>Z</i> = 1.96)</strong>, proporción empírica real <i>p</i> = 0.90 (<i>q</i> = 0.10) y error <i>e</i> = 0.10. La submuestra de <i>n</i> = 90 supera este umbral mínimo.
+                        </p>
+                    </div>
+
+                    <div class="apple-card p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">Distribuciones Discretas</span>
+                        <h4 class="text-lg font-bold text-slate-900 mt-1 mb-2">Binomial, Hipergeométrica y Poisson</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Análisis diferenciado para Pregunta 8 (probabilidades puntuales y subgrupo bus) y Pregunta 9 (acumuladas, complemento y automóvil propio).
+                        </p>
+                    </div>
+
+                    <div class="apple-card p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">Distribuciones Continuas</span>
+                        <h4 class="text-lg font-bold text-slate-900 mt-1 mb-2">Uniforme, Normal y Exponencial</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Estandarización <i>Z</i> directa con los parámetros del 1er Parcial: &mu;<sub>P8</sub> = 74.48%, &sigma;<sub>P8</sub> = 17.62% y &mu;<sub>P9</sub> = 60.44, &sigma;<sub>P9</sub> = 24.24.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: TRABAJOS INDIVIDUALES (2DO PARCIAL) -->
+            <section id="p2-individuales" class="intro-item scroll-mt-32">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">2. Trabajo Individual — Segundo Parcial (Versión 2)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Entregables individuales actualizados del segundo bimestre</p>
+                    </div>
+                </div>
+
+                <div class="apple-card p-6 sm:p-8 border-2 border-emerald-500/50">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-brand-700 text-[10px] font-bold uppercase tracking-wider font-mono">Actualizado V2</span>
+                                <span class="text-xs text-slate-500">Segundo Parcial</span>
+                            </div>
+                            <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Christian Benjamín López Aguilar</h4>
+                            <p class="text-xs sm:text-sm text-brand-600 font-semibold mt-0.5 flex items-center gap-1.5">
+                                <i data-lucide="car" class="w-4 h-4"></i>
+                                Variables Asignadas: <strong>Pregunta 8 (Factor Económico / Costo %)</strong> y <strong>Pregunta 9 (Recomendación 1-100)</strong>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://drive.google.com/drive/folders/1ACgHwPklsoXeeD-ZXImePIpPoiGj6l8i" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Carpeta Drive (Parcial 2)
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="liquid-subcard rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase tracking-wider block font-mono">Informe Académico V2 (PDF)</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_Lopez_Benjamin_V2.pdf</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    Análisis de las 6 distribuciones probabilísticas aplicadas a las variables P8 y P9, seguido de la determinación y validación del tamaño óptimo de muestra (<i>n</i> = 26).
+                                </p>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <button onclick="openModalPdf('docs/individuales/benjamin_lopez/Trabajo_Individual_Lopez_Benjamin_V2.pdf', 'Informe Individual 2do Parcial - Benjamín López')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                </button>
+                                <a href="docs/individuales/benjamin_lopez/Trabajo_Individual_Lopez_Benjamin_V2.pdf" download class="py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="liquid-subcard rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider block font-mono">Repositorio Grupal en la Nube</span>
+                                <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Carpeta Google Drive — Proyecto 36256</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    Acceso directo a la unidad compartida del equipo en Google Drive (ruta <code>PROYECTOS INDIVIDUALES / Benjamín López / Parcial 2</code>).
+                                </p>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-200/80">
+                                <a href="https://drive.google.com/drive/folders/1azbyh1LgMzoPaU4QiJADCSQ65Dbj0RkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+                                    <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Abrir Carpeta Raíz en Drive
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 4: TERCER PARCIAL (INFERENCIA Y REGRESIÓN LINEAL)          -->
+        <!-- ================================================================= -->
+        <section id="view-parcial-3" class="page-view hidden max-w-4xl mx-auto px-4 py-10 text-center w-full">
+            <div class="mb-5 flex justify-start">
+                <button onclick="goToPage('indice')" class="px-3.5 py-2 rounded-xl bg-white/85 hover:bg-white text-slate-800 border border-slate-200 font-bold text-xs flex items-center gap-1.5 transition shadow-sm">
                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     <span>Volver al Índice General</span>
                 </button>
-                <span class="text-slate-300 hidden sm:inline">•</span>
-                <span class="text-xs font-bold text-brand-700 hidden sm:flex items-center gap-1">
-                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Primer Parcial
-                </span>
             </div>
 
-            <!-- Accesos directos a las 3 secciones del 1er Parcial -->
-            <div class="flex items-center gap-1.5 text-xs font-semibold">
-                <a href="#videos" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1">
-                    <i data-lucide="video" class="w-3.5 h-3.5 text-red-600"></i>
-                    <span>1.1 Videos</span>
-                </a>
-                <a href="#informe-grupal" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1">
-                    <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-blue-600"></i>
-                    <span>1.2 Informe Grupal</span>
-                </a>
-                <a href="#proyectos-individuales" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1">
-                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5 text-brand-600"></i>
-                    <span>1.3 Individuales</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 1.1 VIDEOS ACADÉMICOS -->
-        <section id="videos" class="scroll-mt-28">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
-                <div>
-                    <span class="text-xs font-bold text-red-700 uppercase tracking-widest font-mono">Sección 1.1</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 mt-0.5">
-                        <i data-lucide="youtube" class="w-6 h-6 text-red-600"></i>
-                        Videos Académicos del 1er Parcial
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-500">Requerimiento audiovisual obligatorio conforme a los lineamientos de la cátedra.</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Video 1: Informativo -->
-                <div class="apple-card p-5 sm:p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200 flex items-center gap-1.5">
-                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Video 1: Informativo
-                            </span>
-                            <span class="text-xs text-slate-400 font-medium">Máx. 3 minutos</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-slate-900 mb-2">Organizador Gráfico de Temas y Fórmulas</h4>
-                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-                            Intervención de todos los integrantes del equipo explicando secuencialmente el organizador gráfico con las fórmulas de estadígrafos para datos no agrupados, fórmulas de interpolación y medidas de dispersión/forma.
-                        </p>
-                    </div>
-
-                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/hFeQ6I-r05A" title="Video Informativo - Estadística ESPE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    </div>
-
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <span class="text-slate-500">Expositores: 5 Integrantes</span>
-                        <a href="https://youtu.be/hFeQ6I-r05A" target="_blank" class="text-brand-600 hover:text-brand-700 font-bold flex items-center gap-1">
-                            Abrir en YouTube <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
+            <div class="intro-item apple-card p-8 sm:p-12">
+                <!-- Esquema Vectorial Animado de Regresión Lineal -->
+                <div class="w-56 h-14 mx-auto mb-5 bg-slate-900/90 rounded-2xl p-2.5 flex items-center justify-center border border-slate-700/70">
+                    <svg viewBox="0 0 220 44" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="35" cy="32" r="2.5" fill="#94A3B8"/>
+                        <circle cx="70" cy="25" r="2.5" fill="#94A3B8"/>
+                        <circle cx="110" cy="22" r="2.5" fill="#94A3B8"/>
+                        <circle cx="150" cy="14" r="2.5" fill="#94A3B8"/>
+                        <circle cx="185" cy="10" r="2.5" fill="#94A3B8"/>
+                        <path class="svg-route-draw" d="M20 36 L200 8" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
                 </div>
 
-                <!-- Video 2: Educativo -->
-                <div class="apple-card p-5 sm:p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1.5">
-                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Video 2: Educativo / Tutorial
-                            </span>
-                            <span class="text-xs text-slate-400 font-medium">Resolución Práctica</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-slate-900 mb-2">Tutorial de Ejercicio Práctico con Datos de Movilidad</h4>
-                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-                            Desarrollo paso a paso de un ejercicio práctico formulado directamente con las observaciones reales de la encuesta de transporte, demostrando el cálculo algebraico riguroso de parámetros.
-                        </p>
-                    </div>
+                <span class="text-xs font-bold text-brand-700 uppercase tracking-widest font-mono">3er Período Académico</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-3">Tercer Parcial — Inferencia y Regresión</h3>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mb-7 leading-relaxed">
+                    Módulo programado para la fase final del semestre: estimación por intervalos de confianza, contrastes de hipótesis paramétricas y modelado de regresión lineal sobre variables de transporte.
+                </p>
 
-                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/2n95KK2AuXs" title="Video Educativo - Estadística ESPE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    </div>
-
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <span class="text-slate-500">Datos: Muestra Real de Transporte</span>
-                        <a href="https://youtu.be/2n95KK2AuXs" target="_blank" class="text-brand-600 hover:text-brand-700 font-bold flex items-center gap-1">
-                            Abrir en YouTube <i data-lucide="external-link" class="w-3 h-3"></i>
-                        </a>
-                    </div>
+                <div class="max-w-md mx-auto text-left liquid-subcard rounded-2xl p-4 text-xs text-slate-700 mb-7 space-y-2">
+                    <span class="font-bold text-slate-900 block mb-1">Contenidos Curriculares Planificados:</span>
+                    <p class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i> Distribuciones muestrales y Teorema del Límite Central.</p>
+                    <p class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i> Pruebas de hipótesis para medias y proporciones (Z, t-Student, ANOVA).</p>
+                    <p class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i> Regresión lineal simple, correlación de Pearson y coeficientes de determinación.</p>
                 </div>
+
+                <button onclick="goToPage('indice')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 transition shadow-sm">
+                    Regresar al Índice Principal
+                </button>
             </div>
         </section>
 
-        <!-- 1.2 INFORME GENERAL DE LA ENCUESTA (PROYECTO GRUPAL) -->
-        <section id="informe-grupal" class="scroll-mt-28">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
-                <div>
-                    <span class="text-xs font-bold text-blue-700 uppercase tracking-widest font-mono">Sección 1.2</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 mt-0.5">
-                        <i data-lucide="file-check-2" class="w-6 h-6 text-brand-600"></i>
-                        Informe General de la Encuesta (Proyecto Grupal)
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-500">Documento unificado oficial: 35 páginas con análisis de datos no agrupados y agrupados, fórmulas completas, proceso de reemplazo y resultados.</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Panel de Detalles y Descargas -->
-                <div class="lg:col-span-5 apple-card p-6 space-y-5">
-                    <div>
-                        <span class="text-[11px] font-bold text-brand-600 uppercase tracking-wider block font-mono">Documento Oficial Consolidado</span>
-                        <h4 class="text-xl font-extrabold text-slate-900 mt-0.5">Informe_General_Encuesta.pdf</h4>
-                        <p class="text-xs text-slate-500 mt-1">35 Páginas • Fórmulas y Proceso de Reemplazo • Formato APA 7ma Edición</p>
-                    </div>
-
-                    <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
-                        <p><strong>Estructura oficial del informe:</strong></p>
-                        <ul class="space-y-1.5 list-disc pl-4 text-slate-600">
-                            <li><strong>Página 1:</strong> Carátula oficial con los 5 integrantes en orden alfabético.</li>
-                            <li><strong>Página 2:</strong> Introducción del cantón Rumiñahui y objetivos de investigación.</li>
-                            <li><strong>Páginas 3 a 10:</strong> Variables biofísicas y demográficas (Fecha, Edad, Estatura, Peso, Distancia, Sueño, Género, Carrera) sobre $N = 100$.</li>
-                            <li><strong>Página 11:</strong> Variable 9 (Filtro de uso habitual de transporte: 90 Sí, 10 No).</li>
-                            <li><strong>Páginas 12 a 19:</strong> Variables de movilidad evaluadas en la submuestra efectiva ($n = 90$).</li>
-                            <li><strong>Páginas 20 y 21:</strong> Conclusiones y recomendaciones específicas.</li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
-                        <button onclick="openModalPdf('docs/grupal/Informe_General_Encuesta.pdf', 'Informe General de la Encuesta (Grupal - 35 Páginas con Fórmulas y Reemplazo)')" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                            <i data-lucide="eye" class="w-4 h-4"></i> Ver en Pantalla Completa
-                        </button>
-                        <a href="docs/grupal/Informe_General_Encuesta.pdf" download class="py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                            <i data-lucide="download" class="w-4 h-4"></i> Descargar PDF
-                        </a>
-                    </div>
-
-                    <div class="pt-3 border-t border-slate-100">
-                        <span class="text-xs font-bold text-slate-700 block mb-2">Bases de Datos de Movilidad:</span>
-                        <div class="flex flex-wrap gap-2 text-xs">
-                            <a href="docs/grupal/respuestas_crudas.csv" download class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 font-medium">
-                                <i data-lucide="table" class="w-3.5 h-3.5 text-slate-500"></i> Respuestas Crudas (.csv)
-                            </a>
-                            <a href="docs/grupal/datos_jamovi.csv" download class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 font-medium">
-                                <i data-lucide="database" class="w-3.5 h-3.5 text-slate-500"></i> Datos Jamovi General (.csv)
-                            </a>
+        <!-- MODAL DE VISUALIZACIÓN DE ARCHIVOS PDF -->
+        <div id="pdf-modal" class="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6 transition-all duration-300">
+            <div class="bg-white/95 backdrop-blur-xl border border-white rounded-3xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+                <div class="flex items-center justify-between px-6 py-4 bg-slate-50/90 border-b border-slate-200">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-brand-600 flex items-center justify-center">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
                         </div>
+                        <h4 id="modal-title" class="text-sm sm:text-base font-bold text-slate-900 truncate max-w-md sm:max-w-xl">Visor de Documento</h4>
                     </div>
-                </div>
-
-                <!-- Visor Embebido Elegante en Modo Claro -->
-                <div class="lg:col-span-7 apple-card p-3 shadow-md">
-                    <div class="flex items-center justify-between px-3 py-2 bg-slate-50 rounded-lg mb-2 text-xs font-semibold text-slate-700">
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i>
-                            Visor Interactivo Integrado
-                        </span>
-                        <button onclick="toggleFullscreenIframe('grupal-frame')" class="text-slate-500 hover:text-slate-900 transition flex items-center gap-1">
-                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Expandir
+                    <div class="flex items-center gap-2">
+                        <a id="modal-download" href="#" download class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar
+                        </a>
+                        <button onclick="closeModalPdf()" class="p-2 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-700 transition" aria-label="Cerrar modal">
+                            <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
-                    <div class="w-full h-[520px] rounded-lg overflow-hidden border border-slate-200 bg-white">
-                        <iframe id="grupal-frame" src="docs/grupal/Informe_General_Encuesta.pdf#toolbar=1" class="w-full h-full" frameborder="0"></iframe>
-                    </div>
+                </div>
+                <div class="flex-1 bg-slate-100">
+                    <iframe id="modal-iframe" src="" class="w-full h-full border-0" title="Documento PDF"></iframe>
                 </div>
             </div>
-        </section>
-
-        <!-- 1.3 PROYECTOS INDIVIDUALES (5 INTEGRANTES) -->
-        <section id="proyectos-individuales" class="scroll-mt-28">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
-                <div>
-                    <span class="text-xs font-bold text-brand-700 uppercase tracking-widest font-mono">Sección 1.3</span>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 mt-0.5">
-                        <i data-lucide="folder-git-2" class="w-6 h-6 text-brand-600"></i>
-                        Proyectos Individuales de Investigación
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-500">Informe monográfico, manual de software y libro de cálculo de cada integrante.</p>
-                </div>
-            </div>
-
-            <!-- Selector de Estudiantes (Tabs Estilo Apple) -->
-            <div class="flex overflow-x-auto gap-2 pb-2 mb-6 no-scrollbar">
-                <button onclick="selectStudent('benjamin')" id="tab-benjamin" class="student-tab px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 tab-active flex items-center gap-1.5">
-                    <i data-lucide="car" class="w-3.5 h-3.5"></i> Christian Benjamín López
-                </button>
-                <button onclick="selectStudent('esteban')" id="tab-esteban" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5">
-                    <i data-lucide="git-commit" class="w-3.5 h-3.5"></i> Lenin Esteban Cuichan
-                </button>
-                <button onclick="selectStudent('ian')" id="tab-ian" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5">
-                    <i data-lucide="fuel" class="w-3.5 h-3.5"></i> Ian Alfredo Escobar
-                </button>
-                <button onclick="selectStudent('isaac')" id="tab-isaac" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5">
-                    <i data-lucide="bus" class="w-3.5 h-3.5"></i> Isaac Eduardo Recalde
-                </button>
-                <button onclick="selectStudent('jeremy')" id="tab-jeremy" class="student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5">
-                    <i data-lucide="gauge" class="w-3.5 h-3.5"></i> Jeremy Joel Marquez
-                </button>
-            </div>
-
-            <!-- ESTUDIANTE 1: CHRISTIAN BENJAMÍN LÓPEZ AGUILAR -->
-            <div id="content-benjamin" class="student-content apple-card p-6 sm:p-8">
-                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[11px] font-mono font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">NRC: 36256</span>
-                            <span class="text-xs text-slate-500">Tecnologías de la Información</span>
-                        </div>
-                        <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Christian Benjamín López Aguilar</h4>
-                        <p class="text-xs sm:text-sm text-brand-600 font-semibold mt-0.5 flex items-center gap-1.5">
-                            <i data-lucide="car" class="w-4 h-4"></i>
-                            Variables Asignadas: <strong>Pregunta 8 (Factor Económico / Costo %)</strong> & <strong>Pregunta 9 (Recomendación 1-100)</strong>
-                        </p>
-                    </div>
-                    <div class="text-xs text-slate-500 lg:text-right bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                        <span class="block">Submuestra Depurada: <strong>$n = 90$ observaciones</strong></span>
-                        <span class="block">Tratamiento: No Agrupados y Agrupados ($k=7$)</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <!-- Tarjeta 1: Informe Individual -->
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-brand-600 uppercase tracking-wider block font-mono">Informe Académico</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_Lopez_Christian.pdf</h5>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                                25 páginas bajo norma APA 7ma ed. Matrices completas de 90 observaciones con desviaciones cuadráticas y cuárticas, estadígrafos, posiciones medianas 45 y 46, y tablas agrupadas ($k=7$).
-                            </p>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/benjamin_lopez/Trabajo_Individual_Lopez_Christian.pdf', 'Informe Individual - Christian López')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/benjamin_lopez/Trabajo_Individual_Lopez_Christian.pdf" download class="py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta 2: Manual de Software -->
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider block font-mono">Manual de Software</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_Excel_Jamovi_Lopez_Christian.pdf</h5>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                                Guía paso a paso para la importación y configuración en Jamovi, formulación nativa en Microsoft Excel (celdas `B5:B94`) y validación de exactitud paramétrica al 100%.
-                            </p>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/benjamin_lopez/Manual_Excel_Jamovi_Lopez_Christian.pdf', 'Manual Excel y Jamovi - Christian López')" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
-                            </button>
-                            <a href="docs/individuales/benjamin_lopez/Manual_Excel_Jamovi_Lopez_Christian.pdf" download class="py-2 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta 3: Excel y Dataset Jamovi -->
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block font-mono">Libro de Cálculo & Datos</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_P8_P9_Lopez_Christian.xlsx</h5>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                                5 hojas de cálculo institucionales, fórmulas dinámicas nativas COM sin errores locales, sumatorias de potencias y tablas de frecuencias agrupadas.
-                            </p>
-                        </div>
-                        <div class="flex flex-col gap-2 pt-3 border-t border-slate-200">
-                            <a href="docs/individuales/benjamin_lopez/Trabajo_Individual_P8_P9_Lopez_Christian.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
-                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Descargar Excel (.xlsx)
-                            </a>
-                            <a href="docs/individuales/benjamin_lopez/datos_jamovi_individual.csv" download class="w-full py-1.5 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
-                                <i data-lucide="database" class="w-3.5 h-3.5"></i> CSV Jamovi Individual (90 filas)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ESTUDIANTE 2: ESTEBAN CUICHAN -->
-            <div id="content-esteban" class="student-content apple-card p-6 sm:p-8 hidden">
-                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
-                            <span class="text-xs text-slate-500">Tecnologías de la Información</span>
-                        </div>
-                        <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Cuichan Males Lenin Esteban</h4>
-                        <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
-                            <i data-lucide="git-commit" class="w-4 h-4"></i>
-                            Variable Asignada: <strong>Pregunta 6 (Estimación de viajes diarios de pares)</strong>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
-                            <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_InformeIndv_Cuichan_Esteban</h5>
-                        </div>
-                        <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/esteban_cuichan/Parcial1_InformeIndv_Cuichan_Esteban_36256.pdf', 'Informe Individual - Esteban Cuichan')" class="py-1.5 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/esteban_cuichan/Parcial1_InformeIndv_Cuichan_Esteban_36256.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Software</span>
-                            <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_ManualSoftware_Cuichan_Esteban</h5>
-                        </div>
-                        <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/esteban_cuichan/Parcial1_ManualSoftware_Cuichan_Esteban_Pregunta6_36256.pdf', 'Manual Software - Esteban Cuichan')" class="py-1.5 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/esteban_cuichan/Parcial1_ManualSoftware_Cuichan_Esteban_Pregunta6_36256.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
-                            <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_EXCEL_Cuichan_Esteban</h5>
-                        </div>
-                        <div class="pt-3 border-t border-slate-200">
-                            <a href="docs/individuales/esteban_cuichan/Parcial1_EXCEL_Cuichan_Esteban_Pregunta6_36256.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-purple-700 uppercase block font-mono">Archivo Jamovi</span>
-                            <h5 class="text-xs font-bold text-slate-900 mt-1 mb-2">Parcial1_JAMOVI_Cuichan_Esteban.omv</h5>
-                        </div>
-                        <div class="pt-3 border-t border-slate-200">
-                            <a href="docs/individuales/esteban_cuichan/Parcial1_JAMOVI_Cuichan_Esteban_36256.omv" download class="w-full py-2 px-3 rounded-lg bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-purple-800 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar OMV
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ESTUDIANTE 3: IAN ESCOBAR -->
-            <div id="content-ian" class="student-content apple-card p-6 sm:p-8 hidden">
-                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
-                            <span class="text-xs text-slate-500">Tecnologías de la Información</span>
-                        </div>
-                        <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Escobar Rivadeneira Ian Alfredo</h4>
-                        <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
-                            <i data-lucide="fuel" class="w-4 h-4"></i>
-                            Variable Asignada: <strong>Pregunta 3 (Gasto semestral estimado en transporte)</strong>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_Escobar_Ian.pdf</h5>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/ian_escobar/Trabajo_Individual_Escobar_Ian.pdf', 'Trabajo Individual - Ian Escobar')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/ian_escobar/Trabajo_Individual_Escobar_Ian.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Software</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_Excel_Jamovi_Escobar_Ian.pdf</h5>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/ian_escobar/Manual_Excel_Jamovi_Escobar_Ian.pdf', 'Manual Software - Ian Escobar')" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
-                            </button>
-                            <a href="docs/individuales/ian_escobar/Manual_Excel_Jamovi_Escobar_Ian.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_Individual_P3_Escobar_Ian.xlsx</h5>
-                        </div>
-                        <div class="pt-3 border-t border-slate-200">
-                            <a href="docs/individuales/ian_escobar/Trabajo_Individual_P3_Escobar_Ian.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ESTUDIANTE 4: ISAAC RECALDE -->
-            <div id="content-isaac" class="student-content apple-card p-6 sm:p-8 hidden">
-                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
-                            <span class="text-xs text-slate-500">Tecnologías de la Información</span>
-                        </div>
-                        <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Recalde Semblantes Isaac Eduardo</h4>
-                        <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
-                            <i data-lucide="bus" class="w-4 h-4"></i>
-                            Variable Asignada: <strong>Pregunta 2 (Frecuencia semanal de viajes universitarios)</strong>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">TrabajoIndividual_IsaacRecalde.pdf</h5>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/isaac_recalde/TrabajoIndividual_IsaacRecalde.pdf', 'Trabajo Individual - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/isaac_recalde/TrabajoIndividual_IsaacRecalde.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Jamovi</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_Jamovi_IsaacRecalde_2.pdf</h5>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/isaac_recalde/Manual_Jamovi_IsaacRecalde_2.pdf', 'Manual Jamovi - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
-                            </button>
-                            <a href="docs/individuales/isaac_recalde/Manual_Jamovi_IsaacRecalde_2.pdf" download class="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Isaac_Recalde_Pregunta2.xlsx</h5>
-                        </div>
-                        <div class="pt-3 border-t border-slate-200">
-                            <a href="docs/individuales/isaac_recalde/Isaac_Recalde_Pregunta2.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ESTUDIANTE 5: JEREMY MARQUEZ -->
-            <div id="content-jeremy" class="student-content apple-card p-6 sm:p-8 hidden">
-                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[11px] font-mono font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">NRC: 36256</span>
-                            <span class="text-xs text-slate-500">Tecnologías de la Información</span>
-                        </div>
-                        <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Marquez Crespo Jeremy Joel</h4>
-                        <p class="text-xs sm:text-sm text-blue-600 font-semibold mt-0.5 flex items-center gap-1.5">
-                            <i data-lucide="gauge" class="w-4 h-4"></i>
-                            Variable Asignada: <strong>Pregunta 7 (Nivel de satisfacción con el transporte)</strong>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-brand-600 uppercase block font-mono">Informe Individual</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Trabajo_individual_Jeremy_Marquez</h5>
-                        </div>
-                        <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/jeremy_marquez/Trabajo_individual_Jeremy_Marquez.pdf', 'Informe Individual - Jeremy Marquez')" class="py-2 px-3 rounded-lg bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/jeremy_marquez/Trabajo_individual_Jeremy_Marquez.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-blue-600 uppercase block font-mono">Manual Software</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Manual_EXCEL_JAMOVI_Jeremy_Marquez</h5>
-                        </div>
-                        <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200">
-                            <button onclick="openModalPdf('docs/individuales/jeremy_marquez/Manual_EXCEL_JAMOVI_Jeremy_Marquez.pdf', 'Manual Software - Jeremy Marquez')" class="py-2 px-3 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
-                            </button>
-                            <a href="docs/individuales/jeremy_marquez/Manual_EXCEL_JAMOVI_Jeremy_Marquez.docx" download class="py-1.5 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 hover:bg-slate-100 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> DOCX
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-700 uppercase block font-mono">Libro Excel</span>
-                            <h5 class="text-base font-bold text-slate-900 mt-1 mb-2">Excel_satisfaccion_P7.xlsx</h5>
-                        </div>
-                        <div class="pt-3 border-t border-slate-200">
-                            <a href="docs/individuales/jeremy_marquez/Excel_satisfaccion_P7.xlsx" download class="w-full py-2 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ================================================================= -->
-    <!-- PÁGINA 3: SEGUNDO PARCIAL (PRÓXIMAMENTE / 2DO BIMESTRE)           -->
-    <!-- ================================================================= -->
-    <section id="view-parcial-2" class="page-view hidden max-w-4xl mx-auto px-4 py-12 text-center w-full">
-        <div class="mb-6 flex justify-start">
-            <button onclick="goToPage('indice')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span>Volver al Índice General</span>
-            </button>
         </div>
 
-        <div class="apple-card p-10 sm:p-14">
-            <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-4 border border-amber-200 shadow-sm">
-                <i data-lucide="clock" class="w-8 h-8"></i>
-            </div>
-            <span class="text-xs font-bold text-amber-700 uppercase tracking-widest font-mono">2do Período Académico</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-3">Segundo Parcial en Construcción</h3>
-            <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mb-8 leading-relaxed">
-                Este módulo se habilitará conforme al avance del calendario académico de la ESPE. Contendrá los laboratorios de cálculo probabilístico, simulaciones computacionales de variables discretas/continuas y el proyecto bimestral.
-            </p>
-
-            <div class="max-w-md mx-auto text-left bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 mb-8 space-y-2">
-                <span class="font-bold text-slate-900 block mb-1">Contenidos Curriculares Planificados:</span>
-                <p>• Álgebra de sucesos, probabilidad condicional y teorema de Bayes.</p>
-                <p>• Variables aleatorias discretas: Modelos Binomial, Poisson y Geométrico.</p>
-                <p>• Variables continuas: Campana de Gauss (Normal estándar) y aplicaciones.</p>
-            </div>
-
-            <button onclick="goToPage('indice')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 transition shadow-sm">
-                Regresar al Índice Principal
-            </button>
-        </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- PÁGINA 4: TERCER PARCIAL (PRÓXIMAMENTE / 3ER BIMESTRE)            -->
-    <!-- ================================================================= -->
-    <section id="view-parcial-3" class="page-view hidden max-w-4xl mx-auto px-4 py-12 text-center w-full">
-        <div class="mb-6 flex justify-start">
-            <button onclick="goToPage('indice')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span>Volver al Índice General</span>
-            </button>
-        </div>
-
-        <div class="apple-card p-10 sm:p-14">
-            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4 border border-indigo-200 shadow-sm">
-                <i data-lucide="clock" class="w-8 h-8"></i>
-            </div>
-            <span class="text-xs font-bold text-indigo-700 uppercase tracking-widest font-mono">3er Período Académico</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-3">Tercer Parcial en Construcción</h3>
-            <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mb-8 leading-relaxed">
-                Este módulo contendrá la inferencia estadística aplicada, estimación por intervalos de confianza, pruebas de hipótesis paramétricas y el modelado final de regresión lineal.
-            </p>
-
-            <div class="max-w-md mx-auto text-left bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 mb-8 space-y-2">
-                <span class="font-bold text-slate-900 block mb-1">Contenidos Curriculares Planificados:</span>
-                <p>• Distribuciones muestrales y Teorema del Límite Central.</p>
-                <p>• Pruebas de hipótesis para medias y proporciones (Z, t-Student, ANOVA).</p>
-                <p>• Regresión lineal simple, correlación de Pearson y coeficientes de determinación.</p>
-            </div>
-
-            <button onclick="goToPage('indice')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 transition shadow-sm">
-                Regresar al Índice Principal
-            </button>
-        </div>
-    </section>
-
-    <!-- MODAL DE VISUALIZACIÓN DE ARCHIVOS PDF (Estilo Apple / Safari Sheet) -->
-    <div id="pdf-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6 transition-all duration-300">
-        <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-brand-600 flex items-center justify-center">
-                        <i data-lucide="file-text" class="w-4 h-4"></i>
+        <!-- FOOTER INSTITUCIONAL -->
+        <footer class="mt-auto border-t border-white/70 liquid-nav py-8 px-4 lg:px-8 text-center text-xs text-slate-600">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="img/sello_espe.png" alt="Sello ESPE" class="h-9 w-auto">
+                    <div class="text-left">
+                        <span class="text-slate-900 font-bold block">Universidad de las Fuerzas Armadas ESPE</span>
+                        <span class="text-slate-600">Departamento de Ciencias Exactas • Estadística (NRC 36256) • Estudio de Movilidad y Transporte</span>
                     </div>
-                    <h4 id="modal-title" class="text-sm sm:text-base font-bold text-slate-900 truncate max-w-md sm:max-w-xl">Visor de Documento</h4>
                 </div>
-                <div class="flex items-center gap-2">
-                    <a id="modal-download" href="#" download class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar
-                    </a>
-                    <button onclick="closeModalPdf()" class="p-2 rounded-xl bg-slate-200/70 hover:bg-slate-300 text-slate-700 transition">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
+                <div class="text-slate-600 md:text-right">
+                    <p>Docente: <strong>Ing. Alexandra Elizabeth Escobar Méndez</strong></p>
+                    <p class="text-slate-500 mt-0.5">Campus Matriz Sangolquí, Ecuador • Período 202651</p>
                 </div>
             </div>
-            <!-- Modal Body -->
-            <div class="flex-1 bg-slate-100">
-                <iframe id="modal-iframe" src="" class="w-full h-full border-0"></iframe>
-            </div>
-        </div>
+        </footer>
+
     </div>
 
-    <!-- FOOTER INSTITUCIONAL REFINADO -->
-    <footer class="mt-auto border-t border-slate-200 bg-white/95 backdrop-blur-sm py-10 px-4 lg:px-8 text-center text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <img src="img/sello_espe.png" alt="Sello ESPE" class="h-9 w-auto">
-                <div class="text-left">
-                    <span class="text-slate-900 font-bold block">Universidad de las Fuerzas Armadas ESPE</span>
-                    <span class="text-slate-500">Departamento de Ciencias Exactas • Estadística (NRC 36256) • Movilidad & Transporte</span>
-                </div>
-            </div>
-            <div class="text-slate-500 md:text-right">
-                <p>Docente: <strong>Ing. Alexandra Elizabeth Escobar Méndez</strong></p>
-                <p class="text-slate-400 mt-0.5">Sangolquí, Ecuador • Noviembre 2026</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- JAVASCRIPT DE CONTROL DE PÁGINAS Y NAVEGACIÓN -->
-    <script>
-        // Inicializar Iconos de Lucide
-        lucide.createIcons();
-
-        // Función Principal de Navegación entre Páginas (Índice, Parcial 1, 2, 3)
-        function goToPage(pageId) {
-            const pages = ['indice', 'parcial-1', 'parcial-2', 'parcial-3'];
-            
-            pages.forEach(p => {
-                const el = document.getElementById('view-' + p);
-                if (el) {
-                    if (p === pageId) {
-                        el.classList.remove('hidden');
-                    } else {
-                        el.classList.add('hidden');
-                    }
-                }
-            });
-
-            // Actualizar estilo en la barra de navegación superior
-            const navIndice = document.getElementById('nav-btn-indice');
-            const navP1 = document.getElementById('nav-btn-p1');
-            const navP2 = document.getElementById('nav-btn-p2');
-            const navP3 = document.getElementById('nav-btn-p3');
-
-            const inactiveNav = 'px-3 py-2 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1.5';
-            const activeNav = 'px-3 py-2 rounded-lg font-bold text-brand-700 bg-emerald-50/80 transition flex items-center gap-1.5 shadow-sm';
-
-            if (navIndice) navIndice.className = (pageId === 'indice') ? activeNav : inactiveNav;
-            if (navP1) navP1.className = (pageId === 'parcial-1') ? activeNav : inactiveNav;
-            if (navP2) navP2.className = (pageId === 'parcial-2') ? activeNav : inactiveNav;
-            if (navP3) navP3.className = (pageId === 'parcial-3') ? activeNav : inactiveNav;
-
-            // Desplazar suavemente hacia la sección
-            const targetEl = document.getElementById('view-' + pageId);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-
-            // Actualizar el Hash en la URL sin recargar
-            history.pushState(null, null, '#' + pageId);
-
-            lucide.createIcons();
-        }
-
-        // Control de Tabs de Estudiantes en el 1er Parcial
-        function selectStudent(id) {
-            const students = ['benjamin', 'esteban', 'ian', 'isaac', 'jeremy'];
-            students.forEach(s => {
-                const content = document.getElementById('content-' + s);
-                const tab = document.getElementById('tab-' + s);
-                if (content && tab) {
-                    if (s === id) {
-                        content.classList.remove('hidden');
-                        tab.className = 'student-tab px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 tab-active flex items-center gap-1.5';
-                    } else {
-                        content.classList.add('hidden');
-                        tab.className = 'student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5';
-                    }
-                }
-            });
-            lucide.createIcons();
-        }
-
-        // Modal de Visualización de PDF
-        function openModalPdf(url, title) {
-            const modal = document.getElementById('pdf-modal');
-            const iframe = document.getElementById('modal-iframe');
-            const titleEl = document.getElementById('modal-title');
-            const downloadLink = document.getElementById('modal-download');
-
-            titleEl.textContent = title;
-            downloadLink.href = url;
-            iframe.src = url;
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            lucide.createIcons();
-        }
-
-        function closeModalPdf() {
-            const modal = document.getElementById('pdf-modal');
-            const iframe = document.getElementById('modal-iframe');
-            iframe.src = '';
-            modal.classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeModalPdf();
-        });
-
-        function toggleFullscreenIframe(id) {
-            const el = document.getElementById(id);
-            if (el.requestFullscreen) {
-                el.requestFullscreen();
-            } else if (el.webkitRequestFullscreen) {
-                el.webkitRequestFullscreen();
-            }
-        }
-
-        // Manejar el Hash inicial en caso de enlace directo
-        window.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash.replace('#', '');
-            if (hash === 'parcial-1' || hash === 'videos' || hash === 'informe-grupal' || hash === 'proyectos-individuales') {
-                goToPage('parcial-1');
-                if (hash !== 'parcial-1') {
-                    setTimeout(() => {
-                        const target = document.getElementById(hash);
-                        if (target) target.scrollIntoView({ behavior: 'smooth' });
-                    }, 200);
-                }
-            } else if (hash === 'parcial-2') {
-                goToPage('parcial-2');
-            } else if (hash === 'parcial-3') {
-                goToPage('parcial-3');
-            } else {
-                goToPage('indice');
-            }
-        });
-    </script>
+    <!-- SCRIPTS MODULARES (SHADER WEBGL DE OCÉANO + LENTE LIQUID GLASS + APP) -->
+    <script src="js/ocean-shader.js" defer></script>
+    <script src="js/app.js" defer></script>
 </body>
 </html>

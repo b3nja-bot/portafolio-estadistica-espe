@@ -1,0 +1,503 @@
+/* ==========================================================================
+   LIQUID GLASS PRO & OCEAN SHADER UI SYSTEM
+   Universidad de las Fuerzas Armadas ESPE — Portafolio de Estadística
+   Temática: Movilidad y Medios de Transporte
+   ========================================================================== */
+
+:root {
+    --fg-scene: #f0cfa0;
+    --fg-hud: rgba(240, 207, 160, 0.85);
+    --fg-dot: rgba(240, 207, 160, 0.35);
+    --fg-dotact: rgba(240, 207, 160, 0.95);
+    --scrim: 0.18;
+
+    --espe-green: #005C3E;
+    --espe-emerald: #00A86B;
+    --espe-navy: #0B2545;
+    --espe-dark: #061628;
+
+    --glass-bg: rgba(255, 255, 255, 0.78);
+    --glass-bg-strong: rgba(255, 255, 255, 0.88);
+    --glass-bg-subtle: rgba(248, 250, 252, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-border-outer: rgba(15, 23, 42, 0.08);
+    --glass-shadow: 0 12px 36px -6px rgba(6, 22, 40, 0.12), 0 4px 12px -2px rgba(6, 22, 40, 0.06);
+    --glass-shadow-hover: 0 20px 44px -8px rgba(6, 22, 40, 0.18), 0 6px 16px -3px rgba(0, 92, 62, 0.10);
+    --glass-specular: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.92),
+                      inset 0 -1px 0 0 rgba(255, 255, 255, 0.35),
+                      inset 1px 0 0 0 rgba(255, 255, 255, 0.45),
+                      inset -1px 0 0 0 rgba(255, 255, 255, 0.45);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    background-color: #061628;
+    color: #0F172A;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. WEBGL OCEAN SHADER BACKGROUND & ATMOSPHERIC LAYER
+   ========================================================================== */
+#webgl_canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
+
+/* Capa de contraste adaptable para lectura óptima sobre el shader WebGL */
+.ambient-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(248, 250, 252, 0.62) 48%, rgba(241, 245, 249, 0.82) 100%),
+        linear-gradient(180deg, rgba(6, 22, 40, 0.18) 0%, rgba(248, 250, 252, 0.55) 38%, rgba(248, 250, 252, 0.85) 100%);
+    transition: background 0.8s ease;
+}
+
+/* Patrón técnico sutil de rutas viales y vectores de transporte */
+.transport-grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B2545' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.09'%3E%3Cpath d='M0 160 h200' stroke-dasharray='8 6' stroke='%23005C3E'/%3E%3Cpath d='M0 165 h200' opacity='0.35'/%3E%3Cpath d='M25 60 h14 l10 -14 h30 l12 14 h18 a5 5 0 0 1 5 5 v8 h-6 a8 8 0 0 0 -16 0 h-28 a8 8 0 0 0 -16 0 h-10 a4 4 0 0 1 -4 -4 v-4 a5 5 0 0 1 5 -5z'/%3E%3Ccircle cx='50' cy='73' r='4.5'/%3E%3Ccircle cx='92' cy='73' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Contenedor principal elevado sobre el canvas */
+.app-shell {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. LIQUID GLASS PRO SURFACE & REFRACTIVE COMPONENTS
+   ========================================================================== */
+
+/* Barra de Navegación Superior Liquid Glass Pro */
+.liquid-nav {
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: saturate(200%) blur(28px);
+    -webkit-backdrop-filter: saturate(200%) blur(28px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 4px 24px -2px rgba(6, 22, 40, 0.08),
+                inset 0 -1px 0 0 rgba(15, 23, 42, 0.06);
+}
+
+/* Paneles flotantes secundarios (Sub-índices sticky) */
+.liquid-subnav {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(190%) blur(24px);
+    -webkit-backdrop-filter: saturate(190%) blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 30px -6px rgba(6, 22, 40, 0.10),
+                var(--glass-specular);
+}
+
+/* Tarjeta Principal Liquid Glass Pro con Efecto Localizado al Deslizar el Mouse */
+.apple-card,
+.liquid-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: saturate(190%) blur(26px);
+    -webkit-backdrop-filter: saturate(190%) blur(26px);
+    border: 1px solid var(--glass-border-outer);
+    border-radius: 1.35rem;
+    box-shadow: var(--glass-shadow), var(--glass-specular);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                background-color 0.35s ease;
+    isolation: isolate;
+    overflow: hidden;
+    --mx: 50%;
+    --my: 50%;
+    --spot-opacity: 0;
+    --rx: 0deg;
+    --ry: 0deg;
+}
+
+/* Brillo especular refractante localizado: SOLO visible en la tarjeta bajo el cursor */
+.apple-card::before,
+.liquid-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+        380px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(0, 168, 107, 0.08) 38%,
+        rgba(11, 37, 69, 0.03) 65%,
+        transparent 80%
+    );
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 0.3s ease;
+}
+
+/* Borde cromático líquido que responde a la posición del mouse en la tarjeta */
+.apple-card::after,
+.liquid-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(0, 168, 107, 0.55) 0%,
+        rgba(255, 255, 255, 0.9) 35%,
+        rgba(148, 163, 184, 0.15) 75%,
+        transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 0.3s ease;
+}
+
+.apple-card > *,
+.liquid-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.apple-card:hover,
+.liquid-card:hover {
+    background: var(--glass-bg-strong);
+    border-color: rgba(0, 92, 62, 0.22);
+    box-shadow: var(--glass-shadow-hover), var(--glass-specular);
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+}
+
+/* Sub-tarjetas internas con efecto cristal líquido suave */
+.liquid-subcard {
+    position: relative;
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+                0 4px 14px -2px rgba(6, 22, 40, 0.05);
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    --mx: 50%;
+    --my: 50%;
+    --spot-opacity: 0;
+}
+
+.liquid-subcard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        240px circle at var(--mx) var(--my),
+        rgba(0, 168, 107, 0.11) 0%,
+        rgba(255, 255, 255, 0.5) 45%,
+        transparent 75%
+    );
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 0.25s ease;
+}
+
+.liquid-subcard:hover {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(0, 92, 62, 0.32);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+                0 10px 24px -4px rgba(0, 92, 62, 0.10);
+}
+
+/* ==========================================================================
+   3. HERO STAGE CON LENTE LIQUID GLASS & CONTROL DE ESCENAS DEL OCÉANO
+   ========================================================================== */
+.hero-glass-stage {
+    position: relative;
+    border-radius: 1.75rem;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.62) 55%,
+        rgba(240, 253, 247, 0.72) 100%
+    );
+    backdrop-filter: saturate(200%) blur(28px);
+    -webkit-backdrop-filter: saturate(200%) blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 24px 60px -12px rgba(6, 22, 40, 0.18),
+                var(--glass-specular);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Lente interactivo WebGL Liquid Glass en el Hero (reacciona solo dentro del Hero) */
+#liquid_lens_canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    mix-blend-mode: soft-light;
+}
+
+/* Barra HUD de Ciclo Diurno de Movilidad (Control del Ocean Shader) */
+.ocean-hud-bar {
+    background: rgba(6, 22, 40, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+                0 8px 24px -4px rgba(6, 22, 40, 0.25);
+    color: #F8FAFC;
+}
+
+.scene-pill-btn {
+    position: relative;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(248, 250, 252, 0.72);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.scene-pill-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.scene-pill-btn.active {
+    color: #FFFFFF;
+    background: rgba(0, 168, 107, 0.32);
+    border-color: rgba(0, 168, 107, 0.65);
+    box-shadow: 0 0 14px rgba(0, 168, 107, 0.28);
+}
+
+/* Píldora activa de navegación y pestañas */
+.tab-active {
+    background: linear-gradient(135deg, #005C3E 0%, #007A53 100%) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 6px 18px -2px rgba(0, 92, 62, 0.35),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ==========================================================================
+   4. ELEMENTOS GRÁFICOS DE TRANSPORTE Y VIALIDAD
+   ========================================================================== */
+.road-divider {
+    position: relative;
+    height: 2px;
+    background: repeating-linear-gradient(
+        to right,
+        rgba(0, 92, 62, 0.45) 0,
+        rgba(0, 92, 62, 0.45) 18px,
+        transparent 18px,
+        transparent 32px
+    );
+}
+
+/* Pulso animado de tránsito sobre la vía divisoria */
+.road-pulse-track {
+    position: relative;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.road-vehicle-marker {
+    animation: transitGlide 14s linear infinite;
+}
+
+@keyframes transitGlide {
+    0% { transform: translateX(-10%); opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { transform: translateX(1100%); opacity: 0; }
+}
+
+/* ==========================================================================
+   5. ANIMACIONES DE INTRODUCCIÓN DEPENDIENDO DE LA PÁGINA VISITADA
+   ========================================================================== */
+
+/* Estado base de elementos animados por página */
+.intro-item {
+    opacity: 0;
+    will-change: transform, opacity, filter;
+}
+
+/* --- PÁGINA 1: ÍNDICE GENERAL (Barrido de Red Vial + Cascada Elástica) --- */
+.page-intro-indice .intro-item {
+    animation: introIndiceReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes introIndiceReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* --- PÁGINA 2: PRIMER PARCIAL (Flujo Direccional de Corredor Vial) --- */
+.page-intro-parcial-1 .intro-item {
+    animation: introParcial1Reveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes introParcial1Reveal {
+    0% {
+        opacity: 0;
+        transform: translateX(-28px) translateY(10px);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* --- PÁGINA 3: SEGUNDO PARCIAL (Onda Probabilística & Lente Refractivo) --- */
+.page-intro-parcial-2 .intro-item {
+    animation: introParcial2Reveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes introParcial2Reveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(18px);
+        filter: blur(10px);
+    }
+    60% {
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* --- PÁGINA 4: TERCER PARCIAL (Proyección Inferencial de Horizonte) --- */
+.page-intro-parcial-3 .intro-item {
+    animation: introParcial3Reveal 0.75s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes introParcial3Reveal {
+    0% {
+        opacity: 0;
+        transform: perspective(900px) rotateX(8deg) translateY(26px);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Trazo animado de vectores SVG en los encabezados de cada página */
+.svg-route-draw {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: drawRouteVector 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawRouteVector {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Transición al cambiar de estudiante en la sección 1.3 */
+.student-panel-enter {
+    animation: studentSwitch 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes studentSwitch {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Scrollbar institucional */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(241, 245, 249, 0.8);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.7);
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #005C3E;
+}
+
+/* Accesibilidad: reducción de movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+    .intro-item,
+    .svg-route-draw,
+    .student-panel-enter,
+    .road-vehicle-marker {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+}
