@@ -223,7 +223,47 @@
     });
 
     // =========================================================================
-    // 7. INICIALIZACIÓN
+    // 7. CARRUSEL ROTATIVO DE FOTOGRAFÍAS DE TRANSPORTE (HERO)
+    // =========================================================================
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    window.setTransportSlide = function (index) {
+        const slides = document.querySelectorAll(".transport-slide");
+        const dots = document.querySelectorAll(".showcase-dot");
+        if (!slides.length) return;
+
+        currentSlide = ((index % slides.length) + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+        dots.forEach((d, i) => {
+            d.className = i === currentSlide
+                ? "showcase-dot w-4 h-2 rounded-full bg-emerald-400 transition-all"
+                : "showcase-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all";
+        });
+    };
+
+    function initTransportCarousel() {
+        const container = document.getElementById("transport-showcase");
+        if (!container) return;
+
+        const startAuto = () => {
+            if (slideTimer) clearInterval(slideTimer);
+            slideTimer = setInterval(() => {
+                window.setTransportSlide(currentSlide + 1);
+            }, 5000);
+        };
+
+        container.addEventListener("pointerenter", () => {
+            if (slideTimer) clearInterval(slideTimer);
+        }, { passive: true });
+        container.addEventListener("pointerleave", startAuto, { passive: true });
+
+        window.setTransportSlide(0);
+        startAuto();
+    }
+
+    // =========================================================================
+    // 8. INICIALIZACIÓN
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
         if (window.lucide) {
@@ -231,6 +271,7 @@
         }
 
         initLocalizedLiquidCards();
+        initTransportCarousel();
 
         const hash = window.location.hash.replace("#", "");
         if (hash === "parcial-1" || hash === "videos" || hash === "informe-grupal" || hash === "proyectos-individuales") {

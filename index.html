@@ -48,87 +48,89 @@
     <canvas id="webgl_canvas" aria-hidden="true"></canvas>
     <div class="ambient-scrim" aria-hidden="true"></div>
 
-    <!-- 2. VIADUCTO DE TRANSPORTE COSTERO ANIMADO SOBRE EL OCÉANO -->
+    <!-- 2. VIADUCTO ARQUITECTÓNICO DE TRANSPORTE INTEGRADO AL OCÉANO -->
     <div class="coastal-transit-layer" aria-hidden="true">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Cables tensores del puente -->
-            <g stroke="rgba(255,255,255,0.22)" stroke-width="1">
-                <line x1="280" y1="32" x2="120" y2="148"/>
-                <line x1="280" y1="44" x2="165" y2="148"/>
-                <line x1="280" y1="56" x2="210" y2="148"/>
-                <line x1="280" y1="32" x2="440" y2="148"/>
-                <line x1="280" y1="44" x2="395" y2="148"/>
-                <line x1="280" y1="56" x2="350" y2="148"/>
+        <svg viewBox="0 0 1440 170" preserveAspectRatio="none" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="beam-east" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="tail-east" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#EF4444" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#EF4444" stop-opacity="0.6"/>
+                </linearGradient>
+                <linearGradient id="beam-west" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.75"/>
+                </linearGradient>
+                <linearGradient id="tail-west" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#EF4444" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
 
-                <line x1="720" y1="24" x2="540" y2="148"/>
-                <line x1="720" y1="38" x2="595" y2="148"/>
-                <line x1="720" y1="52" x2="650" y2="148"/>
-                <line x1="720" y1="24" x2="900" y2="148"/>
-                <line x1="720" y1="38" x2="845" y2="148"/>
-                <line x1="720" y1="52" x2="790" y2="148"/>
+            <!-- Tirantes estructurales finos del puente atirantado -->
+            <g stroke="rgba(255,255,255,0.18)" stroke-width="0.75">
+                <line x1="360" y1="16" x2="160" y2="118"/>
+                <line x1="360" y1="26" x2="215" y2="118"/>
+                <line x1="360" y1="36" x2="270" y2="118"/>
+                <line x1="360" y1="16" x2="560" y2="118"/>
+                <line x1="360" y1="26" x2="505" y2="118"/>
+                <line x1="360" y1="36" x2="450" y2="118"/>
 
-                <line x1="1160" y1="32" x2="1000" y2="148"/>
-                <line x1="1160" y1="44" x2="1045" y2="148"/>
-                <line x1="1160" y1="56" x2="1090" y2="148"/>
-                <line x1="1160" y1="32" x2="1320" y2="148"/>
-                <line x1="1160" y1="44" x2="1275" y2="148"/>
-                <line x1="1160" y1="56" x2="1230" y2="148"/>
+                <line x1="1080" y1="16" x2="880" y2="118"/>
+                <line x1="1080" y1="26" x2="935" y2="118"/>
+                <line x1="1080" y1="36" x2="990" y2="118"/>
+                <line x1="1080" y1="16" x2="1280" y2="118"/>
+                <line x1="1080" y1="26" x2="1225" y2="118"/>
+                <line x1="1080" y1="36" x2="1170" y2="118"/>
             </g>
 
-            <!-- Pilares y torres del viaducto -->
-            <g fill="rgba(6, 22, 40, 0.72)" stroke="rgba(255,255,255,0.25)" stroke-width="1">
-                <rect x="274" y="24" width="12" height="196" rx="2"/>
-                <rect x="714" y="16" width="12" height="204" rx="2"/>
-                <rect x="1154" y="24" width="12" height="196" rx="2"/>
-                <circle cx="280" cy="24" r="3" fill="#10B981"/>
-                <circle cx="720" cy="16" r="3" fill="#10B981"/>
-                <circle cx="1160" cy="24" r="3" fill="#10B981"/>
+            <!-- Pilones estructurales minimalistas -->
+            <g fill="rgba(6, 22, 40, 0.58)">
+                <polygon points="355,14 365,14 368,170 352,170"/>
+                <polygon points="1075,14 1085,14 1088,170 1072,170"/>
+                <rect x="140" y="126" width="5" height="44" opacity="0.6"/>
+                <rect x="575" y="126" width="5" height="44" opacity="0.6"/>
+                <rect x="860" y="126" width="5" height="44" opacity="0.6"/>
+                <rect x="1295" y="126" width="5" height="44" opacity="0.6"/>
             </g>
 
-            <!-- Tablero de la autopista costera -->
-            <rect x="0" y="146" width="1440" height="12" fill="rgba(6, 22, 40, 0.82)"/>
-            <line x1="0" y1="146" x2="1440" y2="146" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.5"/>
-            <line x1="0" y1="152" x2="1440" y2="152" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" stroke-dasharray="14 12"/>
-            <line x1="0" y1="158" x2="1440" y2="158" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1.5"/>
+            <!-- Tablero del viaducto -->
+            <rect x="0" y="118" width="1440" height="9" fill="rgba(6, 22, 40, 0.72)"/>
+            <line x1="0" y1="118" x2="1440" y2="118" stroke="rgba(255, 255, 255, 0.28)" stroke-width="0.8"/>
+            <line x1="0" y1="122.5" x2="1440" y2="122.5" stroke="rgba(255, 255, 255, 0.2)" stroke-width="0.6" stroke-dasharray="18 14"/>
+            <line x1="0" y1="127" x2="1440" y2="127" stroke="rgba(255, 255, 255, 0.14)" stroke-width="0.8"/>
 
-            <!-- FLUJO DE TRANSPORTE 1: Bus Universitario (Dirección Este) -->
-            <g class="viaduct-traffic-east">
-                <rect x="0" y="132" width="54" height="13" rx="3" fill="#00A86B"/>
-                <rect x="6" y="135" width="8" height="5" rx="1" fill="#E0F2FE"/>
-                <rect x="17" y="135" width="8" height="5" rx="1" fill="#E0F2FE"/>
-                <rect x="28" y="135" width="8" height="5" rx="1" fill="#E0F2FE"/>
-                <rect x="39" y="135" width="10" height="5" rx="1" fill="#FEF08A"/>
-                <circle cx="12" cy="145" r="2.8" fill="#0F172A"/>
-                <circle cx="42" cy="145" r="2.8" fill="#0F172A"/>
-                <polygon points="54,138 78,134 78,144" fill="rgba(254, 240, 138, 0.45)"/>
+            <!-- CARRIL ESTE 1: Unidad de Transporte Público Articulada (Silueta técnica + estelas) -->
+            <g class="lane-flow-east-slow">
+                <rect x="-52" y="114" width="52" height="2" fill="url(#tail-east)"/>
+                <path d="M0 109 h46 a3 3 0 0 1 3 3 v5 h-49 z" fill="rgba(15, 23, 42, 0.92)" stroke="rgba(255,255,255,0.22)" stroke-width="0.6"/>
+                <rect x="4" y="111" width="38" height="2.2" rx="0.8" fill="rgba(226, 232, 240, 0.45)"/>
+                <polygon points="49,113 105,110 105,118 49,117" fill="url(#beam-east)"/>
             </g>
 
-            <!-- FLUJO DE TRANSPORTE 2: Automóvil Particular (Dirección Este Rápido) -->
-            <g class="viaduct-traffic-east-fast">
-                <path d="M0 140 h6 l5 -5 h14 l5 5 h6 v5 h-36 z" fill="#38BDF8"/>
-                <circle cx="8" cy="145" r="2.4" fill="#0F172A"/>
-                <circle cx="28" cy="145" r="2.4" fill="#0F172A"/>
-                <polygon points="36,141 56,138 56,145" fill="rgba(254, 240, 138, 0.4)"/>
+            <!-- CARRIL ESTE 2: Vehículo Ligero Aerodinámico -->
+            <g class="lane-flow-east-fast">
+                <rect x="-38" y="115" width="38" height="1.8" fill="url(#tail-east)"/>
+                <path d="M0 114 h6 l6 -3.5 h12 l6 3.5 h5 v3 h-35 z" fill="rgba(15, 23, 42, 0.92)" stroke="rgba(255,255,255,0.25)" stroke-width="0.5"/>
+                <polygon points="35,114.5 85,112 85,118 35,117" fill="url(#beam-east)"/>
             </g>
 
-            <!-- FLUJO DE TRANSPORTE 3: Bus Intercantonal (Dirección Oeste) -->
-            <g class="viaduct-traffic-west-bus">
-                <rect x="0" y="133" width="50" height="12" rx="3" fill="#0EA5E9"/>
-                <rect x="5" y="136" width="9" height="4.5" rx="1" fill="#FEF08A"/>
-                <rect x="17" y="136" width="8" height="4.5" rx="1" fill="#E0F2FE"/>
-                <rect x="28" y="136" width="8" height="4.5" rx="1" fill="#E0F2FE"/>
-                <rect x="39" y="136" width="7" height="4.5" rx="1" fill="#E0F2FE"/>
-                <circle cx="11" cy="145" r="2.6" fill="#0F172A"/>
-                <circle cx="39" cy="145" r="2.6" fill="#0F172A"/>
-                <polygon points="0,139 -24,135 -24,144" fill="rgba(254, 240, 138, 0.4)"/>
+            <!-- CARRIL OESTE 1: Autobús Intercantonal -->
+            <g class="lane-flow-west-slow">
+                <polygon points="-58,110 0,113 0,117 -58,118" fill="url(#beam-west)"/>
+                <path d="M0 112 a3 3 0 0 1 3 -3 h45 v8 h-48 z" fill="rgba(15, 23, 42, 0.92)" stroke="rgba(255,255,255,0.22)" stroke-width="0.6"/>
+                <rect x="5" y="111" width="37" height="2.2" rx="0.8" fill="rgba(226, 232, 240, 0.45)"/>
+                <rect x="48" y="114" width="54" height="2" fill="url(#tail-west)"/>
             </g>
 
-            <!-- FLUJO DE TRANSPORTE 4: Vehículo Ligero (Dirección Oeste) -->
-            <g class="viaduct-traffic-west">
-                <path d="M0 140 h5 l4 -4.5 h13 l5 4.5 h5 v5 h-32 z" fill="#F8FAFC"/>
-                <circle cx="7" cy="145" r="2.2" fill="#0F172A"/>
-                <circle cx="25" cy="145" r="2.2" fill="#0F172A"/>
-                <polygon points="0,141 -18,138 -18,145" fill="rgba(254, 240, 138, 0.35)"/>
+            <!-- CARRIL OESTE 2: Vehículo Particular -->
+            <g class="lane-flow-west-fast">
+                <polygon points="-52,112 0,114.5 0,117 -52,118" fill="url(#beam-west)"/>
+                <path d="M0 114 h5 l5 -3.5 h12 l6 3.5 h5 v3 h-33 z" fill="rgba(15, 23, 42, 0.92)" stroke="rgba(255,255,255,0.25)" stroke-width="0.5"/>
+                <rect x="33" y="115" width="42" height="1.8" fill="url(#tail-west)"/>
             </g>
         </svg>
     </div>
@@ -275,56 +277,40 @@
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Panel Visual de Medios de Transporte Analizados -->
-                    <div class="lg:col-span-5 liquid-subcard rounded-2xl p-4 sm:p-5 space-y-3 bg-slate-900/80 text-white border-slate-700/80">
-                        <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
-                            <span class="text-xs font-bold uppercase tracking-wider font-mono text-emerald-300 flex items-center gap-1.5">
-                                <i data-lucide="activity" class="w-4 h-4"></i> Telemetría de Medios de Transporte
-                            </span>
-                            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-400/30">n = 90 activos</span>
-                        </div>
-
-                        <div class="space-y-2.5 text-xs">
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="flex items-center gap-1.5 font-semibold text-slate-100"><i data-lucide="bus" class="w-3.5 h-3.5 text-emerald-400"></i> Transporte Público / Intercantonal</span>
-                                    <span class="font-mono font-bold text-emerald-300">90% Uso Vial</span>
-                                </div>
-                                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 90%;"></div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="flex items-center gap-1.5 font-semibold text-slate-100"><i data-lucide="wallet" class="w-3.5 h-3.5 text-sky-400"></i> Impacto del Factor Económico (P8)</span>
-                                    <span class="font-mono font-bold text-sky-300">&mu; = 74.48%</span>
-                                </div>
-                                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full" style="width: 74.5%;"></div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="flex items-center gap-1.5 font-semibold text-slate-100"><i data-lucide="thumbs-up" class="w-3.5 h-3.5 text-amber-400"></i> Índice de Recomendación Vial (P9)</span>
-                                    <span class="font-mono font-bold text-amber-300">&mu; = 60.44 / 100</span>
-                                </div>
-                                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full" style="width: 60.4%;"></div>
-                                </div>
+                    <!-- Columna Derecha: Galería Fotográfica Rotativa de Medios de Transporte -->
+                    <div class="lg:col-span-5 transport-showcase" id="transport-showcase">
+                        <div class="transport-slide active">
+                            <img src="img/transporte_puente.jpg" alt="Viaducto de transporte sobre la costa">
+                            <div class="transport-slide-overlay"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white z-10">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">Infraestructura Vial</span>
+                                <h3 class="text-sm sm:text-base font-extrabold">Corredores Intercantonales y Flujo Vehicular</h3>
                             </div>
                         </div>
 
-                        <!-- Esquema Vectorial de Ruta -->
-                        <div class="pt-2 border-t border-white/15">
-                            <svg viewBox="0 0 280 32" class="w-full h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="10" y1="16" x2="270" y2="16" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="5 4"/>
-                                <path class="svg-route-draw" d="M10 16 L95 16 L115 8 L165 24 L185 16 L270 16" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
-                                <circle cx="10" cy="16" r="3.5" fill="#10B981"/>
-                                <circle cx="140" cy="16" r="3.5" fill="#38BDF8"/>
-                                <circle cx="270" cy="16" r="3.5" fill="#F59E0B"/>
-                            </svg>
+                        <div class="transport-slide">
+                            <img src="img/transporte_urbano.jpg" alt="Transporte público urbano en circulación">
+                            <div class="transport-slide-overlay"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white z-10">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">Transporte Colectivo</span>
+                                <h3 class="text-sm sm:text-base font-extrabold">Movilidad Estudiantil y Transporte Público</h3>
+                            </div>
+                        </div>
+
+                        <div class="transport-slide">
+                            <img src="img/transporte_movilidad.jpg" alt="Tráfico urbano y sistemas de movilidad">
+                            <div class="transport-slide-overlay"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white z-10">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">Análisis Estadístico</span>
+                                <h3 class="text-sm sm:text-base font-extrabold">Costos Operativos, Frecuencia y Satisfacción</h3>
+                            </div>
+                        </div>
+
+                        <!-- Indicadores del Giro de Imágenes -->
+                        <div class="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 bg-slate-950/60 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/20">
+                            <button type="button" onclick="setTransportSlide(0)" class="showcase-dot w-2 h-2 rounded-full bg-emerald-400 transition-all" aria-label="Imagen 1"></button>
+                            <button type="button" onclick="setTransportSlide(1)" class="showcase-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all" aria-label="Imagen 2"></button>
+                            <button type="button" onclick="setTransportSlide(2)" class="showcase-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all" aria-label="Imagen 3"></button>
                         </div>
                     </div>
                 </div>
