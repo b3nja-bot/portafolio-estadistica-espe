@@ -1112,105 +1112,410 @@
                 </div>
 
                 <!-- ESTUDIANTE 2: LENIN ESTEBAN CUICHAN -->
-                <div id="p2-content-esteban" class="apple-card p-6 hidden">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 mb-5">
+                <div id="p2-content-esteban" class="apple-card p-6 sm:p-8 border-2 border-emerald-500/60 space-y-6 hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase font-mono">Investigador 02 • Segundo Parcial</span>
-                            <h4 class="text-xl font-extrabold text-slate-950 mt-1">Cuichan Males Lenin Esteban</h4>
-                            <p class="text-xs sm:text-sm text-blue-700 font-bold flex items-center gap-1.5 mt-0.5">
-                                <i data-lucide="git-commit" class="w-4 h-4"></i> Viajes diarios de pares hacia la universidad
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-brand-700 text-[10px] font-bold uppercase font-mono">Investigador 02 • Parte 1 y Parte 2</span>
+                            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">Lenin Esteban Cuichan Males</h4>
+                            <p class="text-xs sm:text-sm text-brand-700 font-bold flex items-center gap-1.5 mt-0.5">
+                                <i data-lucide="git-commit" class="w-4 h-4"></i> P6 (Viajes diarios / Estimación de uso del mismo medio)
                             </p>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1azbyh1LgMzoPaU4QiJADCSQ65Dbj0RkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
-                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Abrir Carpeta en Google Drive
+                        <a href="https://drive.google.com/drive/folders/1fxjC7CvvILIexyu8HUEo8adYhtTASjgS" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive Individual (Esteban Cuichan)
                         </a>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block mb-1">Parte 1 • Distribuciones Probabilísticas</span>
-                            <p class="text-xs text-slate-700">Modelado de distribuciones discretas y continuas y determinación del tamaño óptimo de muestra sobre la variable individual.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <div class="lg:col-span-5 space-y-3 flex flex-col justify-between">
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block">Parte 2 • Trabajo Individual</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">Parcial2_InformeIndv_Cuichan_Esteban_36256.docx</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1kMtbP24GILtcCVEGYoI5951AO6fXbJ49/preview', 'Trabajo Individual 2do Parcial - Esteban Cuichan')" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Documento
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1kMtbP24GILtcCVEGYoI5951AO6fXbJ49" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-purple-700 uppercase font-mono block">Parte 2 • Manual de Jamovi</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">Manual_JAMOVI_Parcial2_Cuichan_Esteban_36256.docx</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1IkUBTzCnzvR18-aGVrc66uC2xgYCezjD/preview', 'Manual Jamovi 2do Parcial - Esteban Cuichan')" class="flex-1 py-2 px-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1IkUBTzCnzvR18-aGVrc66uC2xgYCezjD" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block">Parte 2 • Libro Excel</span>
+                                    <h5 class="text-xs font-extrabold text-slate-950 truncate">Parcial2_EXCEL_Cuichan_Esteban_Pregunta6_36256.xlsx</h5>
+                                </div>
+                                <a href="https://drive.google.com/uc?export=download&id=1jBiGJBUJ6NvC7kn9C5R8v6DY0KtL61D7" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> XLSX
+                                </a>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold text-purple-800 uppercase font-mono block">Parte 2 • Archivo Jamovi</span>
+                                    <h5 class="text-xs font-extrabold text-slate-950 truncate">Parcial2_JAMOVI_Cuichan_Esteban_36256.omv</h5>
+                                </div>
+                                <a href="https://drive.google.com/uc?export=download&id=1L41Nvo27QTTuXJ8_LpQGJkr1TzfGqnqe" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> OMV
+                                </a>
+                            </div>
                         </div>
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block mb-1">Parte 2 • Inferencia Estadística</span>
-                            <p class="text-xs text-slate-700">Muestreo sin grupos y por carreras, intervalos de confianza <i>t</i>, pruebas de hipótesis (1 y 2 muestras) y manuales de Excel y Jamovi en Drive.</p>
+
+                        <div class="lg:col-span-7 liquid-subcard rounded-2xl p-3">
+                            <div class="w-full h-[460px] rounded-xl overflow-hidden border border-white bg-white">
+                                <iframe src="https://drive.google.com/file/d/1kMtbP24GILtcCVEGYoI5951AO6fXbJ49/preview" class="w-full h-full" frameborder="0" title="Informe 2do Parcial - Esteban Cuichan"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200/70 pt-4">
+                        <span class="text-[10px] font-bold text-blue-700 uppercase font-mono block mb-3">Parte 1 • Distribuciones Probabilísticas</span>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="liquid-subcard p-4 rounded-2xl flex flex-col justify-between gap-3">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">Parcial2_InformeIndv2_Cuichan_Esteban_Distribuciones.docx</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1GJQM_QFQ7qgxAlxh1zl20qCzsRr0Cp72/preview', 'Distribuciones - Esteban Cuichan')" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1GJQM_QFQ7qgxAlxh1zl20qCzsRr0Cp72" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-4 rounded-2xl flex flex-col justify-between gap-3">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">Parcial2_ManualSoftware2_Cuichan_Esteban_Distribuciones.docx</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/15zKq0V4LXyeSG4jZy_VQqfOnX4NOaYmS/preview', 'Manual Distribuciones - Esteban Cuichan')" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=15zKq0V4LXyeSG4jZy_VQqfOnX4NOaYmS" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-4 rounded-2xl flex flex-col justify-between gap-3">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">Parcial2_EXCEL_Cuichan_Esteban_Pregunta6_Distribuciones.xlsx</h5>
+                                <a href="https://drive.google.com/uc?export=download&id=1X8kWmgXfHc3NCbBGhnEZ43Il_n3vd8eP" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ESTUDIANTE 3: IAN ALFREDO ESCOBAR -->
-                <div id="p2-content-ian" class="apple-card p-6 hidden">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 mb-5">
+                <div id="p2-content-ian" class="apple-card p-6 sm:p-8 border-2 border-emerald-500/60 space-y-6 hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase font-mono">Investigador 03 • Segundo Parcial</span>
-                            <h4 class="text-xl font-extrabold text-slate-950 mt-1">Escobar Rivadeneira Ian Alfredo</h4>
-                            <p class="text-xs sm:text-sm text-blue-700 font-bold flex items-center gap-1.5 mt-0.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-brand-700 text-[10px] font-bold uppercase font-mono">Investigador 03 • Parte 1 y Parte 2</span>
+                            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">Ian Alfredo Escobar Rivadeneira</h4>
+                            <p class="text-xs sm:text-sm text-brand-700 font-bold flex items-center gap-1.5 mt-0.5">
                                 <i data-lucide="fuel" class="w-4 h-4"></i> P3 (Gasto semestral estimado en transporte)
                             </p>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1azbyh1LgMzoPaU4QiJADCSQ65Dbj0RkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
-                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Abrir Carpeta en Google Drive
+                        <a href="https://drive.google.com/drive/folders/1qLpN5240OPg4Lt0uwbMpblq3OLNY_jJK" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive Individual (Ian Escobar)
                         </a>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block mb-1">Parte 1 • Distribuciones Probabilísticas</span>
-                            <p class="text-xs text-slate-700">Modelado probabilístico del gasto semestral en transporte y validación del tamaño muestral (<i>n</i> = 26).</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <div class="lg:col-span-5 space-y-3 flex flex-col justify-between">
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block">Parte 2 • Trabajo Individual</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">01_Trabajo_Individual_Inferencia_P3_Escobar_Ian.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1H91IyKiJWEMY5W0TUEGRrC8OqXxDZhX1/preview', 'Trabajo Individual Inferencia - Ian Escobar')" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1H91IyKiJWEMY5W0TUEGRrC8OqXxDZhX1" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-blue-700 uppercase font-mono block">Parte 2 • Manual Excel</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">02_Manual_Excel_Inferencia_P3_Escobar_Ian.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1eDsVyW-_hAfLE1SlP7lIoq-7aYHT477L/preview', 'Manual Excel Inferencia - Ian Escobar')" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1eDsVyW-_hAfLE1SlP7lIoq-7aYHT477L" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-purple-700 uppercase font-mono block">Parte 2 • Manual Jamovi</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">03_Manual_Jamovi_Inferencia_P3_Escobar_Ian.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1dEZjgSdbP5mUEi2nKuYQlvPntUceb4fS/preview', 'Manual Jamovi Inferencia - Ian Escobar')" class="flex-1 py-2 px-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1dEZjgSdbP5mUEi2nKuYQlvPntUceb4fS" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block">Parte 2 • Libro Excel</span>
+                                    <h5 class="text-xs font-extrabold text-slate-950 truncate">Inferencia_P3_Escobar_Ian.xlsx</h5>
+                                </div>
+                                <a href="https://drive.google.com/uc?export=download&id=1JCc1ifAHjwKuQTmyCb87HnTVglElo-qp" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> XLSX
+                                </a>
+                            </div>
                         </div>
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block mb-1">Parte 2 • Inferencia Estadística</span>
-                            <p class="text-xs text-slate-700">Muestreo sistemático, calculadora y tabla, intervalos de confianza, pruebas de hipótesis y manuales de software en Google Drive.</p>
+
+                        <div class="lg:col-span-7 liquid-subcard rounded-2xl p-3">
+                            <div class="w-full h-[460px] rounded-xl overflow-hidden border border-white bg-white">
+                                <iframe src="https://drive.google.com/file/d/1H91IyKiJWEMY5W0TUEGRrC8OqXxDZhX1/preview" class="w-full h-full" frameborder="0" title="Informe 2do Parcial - Ian Escobar"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200/70 pt-4">
+                        <span class="text-[10px] font-bold text-blue-700 uppercase font-mono block mb-3">Parte 1 • Distribuciones Probabilísticas</span>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                            <div class="liquid-subcard p-3.5 rounded-2xl flex flex-col justify-between gap-2.5">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">01_Ejercicios_Distribuciones_P3.pdf</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1_0z8K9wpZdUzCwLmBpwJxg8RzfmdHyzi/preview', 'Ejercicios Distribuciones - Ian Escobar')" class="flex-1 py-2 px-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1_0z8K9wpZdUzCwLmBpwJxg8RzfmdHyzi" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-3.5 rounded-2xl flex flex-col justify-between gap-2.5">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">02_Formulas_Soluciones_P3.pdf</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/107d0e2PW8KdMiXgDriMg_o6nFSoJduEs/preview', 'Fórmulas y Soluciones - Ian Escobar')" class="flex-1 py-2 px-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=107d0e2PW8KdMiXgDriMg_o6nFSoJduEs" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-3.5 rounded-2xl flex flex-col justify-between gap-2.5">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">03_Manual_Jamovi_Distribuciones.pdf</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1ktN7KiyP4Hwh-cpz8u_UchSM14UelpcT/preview', 'Manual Jamovi Distribuciones - Ian Escobar')" class="flex-1 py-2 px-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-purple-800 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1ktN7KiyP4Hwh-cpz8u_UchSM14UelpcT" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-3.5 rounded-2xl flex flex-col justify-between gap-2.5">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">Distribuciones_P3_Escobar_Ian.xlsx</h5>
+                                <a href="https://drive.google.com/uc?export=download&id=1ynX5fAlUvXve59wiYIi_FozWH2dF4Rhs" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> XLSX
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ESTUDIANTE 4: ISAAC EDUARDO RECALDE -->
-                <div id="p2-content-isaac" class="apple-card p-6 hidden">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 mb-5">
+                <div id="p2-content-isaac" class="apple-card p-6 sm:p-8 border-2 border-emerald-500/60 space-y-6 hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase font-mono">Investigador 04 • Segundo Parcial</span>
-                            <h4 class="text-xl font-extrabold text-slate-950 mt-1">Recalde Semblantes Isaac Eduardo</h4>
-                            <p class="text-xs sm:text-sm text-blue-700 font-bold flex items-center gap-1.5 mt-0.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-brand-700 text-[10px] font-bold uppercase font-mono">Investigador 04 • Parte 1 y Parte 2</span>
+                            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">Isaac Eduardo Recalde Semblantes</h4>
+                            <p class="text-xs sm:text-sm text-brand-700 font-bold flex items-center gap-1.5 mt-0.5">
                                 <i data-lucide="bus" class="w-4 h-4"></i> P2 (Frecuencia semanal de viajes universitarios)
                             </p>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1azbyh1LgMzoPaU4QiJADCSQ65Dbj0RkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
-                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Abrir Carpeta en Google Drive
+                        <a href="https://drive.google.com/drive/folders/1uL05ZgmKlOfngcNs_3YO_TiDzdPdNjTZ" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive Individual (Isaac Recalde)
                         </a>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block mb-1">Parte 1 • Distribuciones Probabilísticas</span>
-                            <p class="text-xs text-slate-700">Análisis probabilístico de la frecuencia semanal de traslados hacia la ESPE bajo modelos discretos y continuos.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <div class="lg:col-span-5 space-y-3 flex flex-col justify-between">
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block">Parte 2 • Trabajo Individual</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">Analisis_Muestreo_Hipotesis_IsaacRecalde.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1CEfRp8AyWNCL7ygYsNAtVqW5Hqlds03I/preview', 'Muestreo e Hipótesis - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1CEfRp8AyWNCL7ygYsNAtVqW5Hqlds03I" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-blue-700 uppercase font-mono block">Parte 2 • Manual Excel & Jamovi</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">Manual_Excel_Jamovi_IsaacRecalde.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1uxxaiilx3nrk0U2SvoRzXUwAAqBZvzUA/preview', 'Manual Excel y Jamovi - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1uxxaiilx3nrk0U2SvoRzXUwAAqBZvzUA" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block">Parte 2 • Libro Excel</span>
+                                    <h5 class="text-xs font-extrabold text-slate-950 truncate">Muestreo_Hipotesis_IsaacRecalde.xlsx</h5>
+                                </div>
+                                <a href="https://drive.google.com/uc?export=download&id=1Ce5sgOqxL7XF5mlEt_F4MiF8ePhSSmH6" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> XLSX
+                                </a>
+                            </div>
                         </div>
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block mb-1">Parte 2 • Inferencia Estadística</span>
-                            <p class="text-xs text-slate-700">Técnicas de muestreo sin grupos y por carreras, intervalos de confianza <i>t</i>, pruebas de hipótesis y manuales disponibles en Drive.</p>
+
+                        <div class="lg:col-span-7 liquid-subcard rounded-2xl p-3">
+                            <div class="w-full h-[460px] rounded-xl overflow-hidden border border-white bg-white">
+                                <iframe src="https://drive.google.com/file/d/1CEfRp8AyWNCL7ygYsNAtVqW5Hqlds03I/preview" class="w-full h-full" frameborder="0" title="Informe 2do Parcial - Isaac Recalde"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200/70 pt-4">
+                        <span class="text-[10px] font-bold text-blue-700 uppercase font-mono block mb-3">Parte 1 • Distribuciones Probabilísticas</span>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="liquid-subcard p-4 rounded-2xl flex flex-col justify-between gap-3">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">InformeDistribuciones_IsaacRecalde.docx.pdf</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1Zlqr4kCHDHq5Dlp2gUh5CubiaBgz6_A4/preview', 'Informe Distribuciones - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-700 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1Zlqr4kCHDHq5Dlp2gUh5CubiaBgz6_A4" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-4 rounded-2xl flex flex-col justify-between gap-3">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">Manual_Funciones_Distribucion_IsaacRecalde.docx.pdf</h5>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/10xrqxND0G4X2tTfXjVn_CECRongbT3TF/preview', 'Manual Distribuciones - Isaac Recalde')" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-blue-700 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=10xrqxND0G4X2tTfXjVn_CECRongbT3TF" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center hover:bg-slate-100 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard p-4 rounded-2xl flex flex-col justify-between gap-3">
+                                <h5 class="text-xs font-extrabold text-slate-950 truncate">Distribuciones_IsaacRecalde_Proyecto.xlsx</h5>
+                                <a href="https://drive.google.com/uc?export=download&id=1lnWbtS-MHy3ZGvrUtPUg_Saim6Rxg-80" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-800 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar XLSX
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ESTUDIANTE 5: JEREMY JOEL MARQUEZ -->
-                <div id="p2-content-jeremy" class="apple-card p-6 hidden">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 mb-5">
+                <div id="p2-content-jeremy" class="apple-card p-6 sm:p-8 border-2 border-emerald-500/60 space-y-6 hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase font-mono">Investigador 05 • Segundo Parcial</span>
-                            <h4 class="text-xl font-extrabold text-slate-950 mt-1">Marquez Crespo Jeremy Joel</h4>
-                            <p class="text-xs sm:text-sm text-blue-700 font-bold flex items-center gap-1.5 mt-0.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-brand-700 text-[10px] font-bold uppercase font-mono">Investigador 05 • Segundo Parcial</span>
+                            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">Jeremy Joel Marquez Crespo</h4>
+                            <p class="text-xs sm:text-sm text-brand-700 font-bold flex items-center gap-1.5 mt-0.5">
                                 <i data-lucide="gauge" class="w-4 h-4"></i> P7 (Nivel de satisfacción con el transporte)
                             </p>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1azbyh1LgMzoPaU4QiJADCSQ65Dbj0RkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
-                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Abrir Carpeta en Google Drive
+                        <a href="https://drive.google.com/drive/folders/1G528UVDlr3LcxGVUIyUxjsJ5bVWbr2gA" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive Individual (Jeremy Marquez)
                         </a>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block mb-1">Parte 1 • Distribuciones Probabilísticas</span>
-                            <p class="text-xs text-slate-700">Distribuciones probabilísticas aplicadas al nivel de satisfacción estudiantil con el servicio de transporte.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <div class="lg:col-span-5 space-y-3 flex flex-col justify-between">
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-brand-700 uppercase font-mono block">Trabajo Individual</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">Trabajo_Individual_Parcial2_Jeremy_Marquez-v2.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1o6uF3SE9ALJK_xjN7J9OcVkGIeV0oUf2/preview', 'Trabajo Individual 2do Parcial - Jeremy Marquez')" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver PDF
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1o6uF3SE9ALJK_xjN7J9OcVkGIeV0oUf2" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 space-y-2.5">
+                                <div>
+                                    <span class="text-[10px] font-bold text-blue-700 uppercase font-mono block">Manual Excel & Jamovi</span>
+                                    <h5 class="text-sm font-extrabold text-slate-950 truncate">Manual_EXCEL_JAMOVI_Parcial2_Jeremy_Marquez.pdf</h5>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openModalPdf('https://drive.google.com/file/d/1fGRTIYtfv2CshD_Tg0AFbcBjQEw1t3ZQ/preview', 'Manual Excel y Jamovi - Jeremy Marquez')" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Manual
+                                    </button>
+                                    <a href="https://drive.google.com/uc?export=download&id=1fGRTIYtfv2CshD_Tg0AFbcBjQEw1t3ZQ" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="liquid-subcard rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block">Libro Excel</span>
+                                    <h5 class="text-xs font-extrabold text-slate-950 truncate">Excel_satisfaccion_P7_Parcial2_CORREGIDO.xlsx</h5>
+                                </div>
+                                <a href="https://drive.google.com/uc?export=download&id=1bkCAEtzsXLvjAvRE9plcF1O-2RQNWYfn" target="_blank" rel="noopener noreferrer" class="py-2 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> XLSX
+                                </a>
+                            </div>
                         </div>
-                        <div class="liquid-subcard p-4 rounded-2xl">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase font-mono block mb-1">Parte 2 • Inferencia Estadística</span>
-                            <p class="text-xs text-slate-700">Muestreo, estimación por intervalos, pruebas de hipótesis de una y dos muestras y manuales de Excel/Jamovi en Google Drive.</p>
+
+                        <div class="lg:col-span-7 liquid-subcard rounded-2xl p-3">
+                            <div class="w-full h-[460px] rounded-xl overflow-hidden border border-white bg-white">
+                                <iframe src="https://drive.google.com/file/d/1o6uF3SE9ALJK_xjN7J9OcVkGIeV0oUf2/preview" class="w-full h-full" frameborder="0" title="Informe 2do Parcial - Jeremy Marquez"></iframe>
+                            </div>
                         </div>
                     </div>
                 </div>
