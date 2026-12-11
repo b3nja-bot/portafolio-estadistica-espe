@@ -229,6 +229,28 @@
         }
     };
 
+    window.selectStudentP2 = function (id) {
+        const students = ["benjamin", "esteban", "ian", "isaac", "jeremy"];
+        students.forEach((s) => {
+            const content = document.getElementById("p2-content-" + s);
+            const tab = document.getElementById("p2-tab-" + s);
+            if (content && tab) {
+                if (s === id) {
+                    content.classList.remove("hidden", "student-panel-enter");
+                    void content.offsetWidth;
+                    content.classList.add("student-panel-enter");
+                    tab.className = "student-tab px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 tab-active flex items-center gap-1.5";
+                } else {
+                    content.classList.add("hidden");
+                    tab.className = "student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-white/90 text-slate-800 hover:bg-white flex items-center gap-1.5";
+                }
+            }
+        });
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    };
+
     // =========================================================================
     // 7. MODAL DE VISUALIZACIÓN DE DOCUMENTOS PDF Y PANTALLA COMPLETA
     // =========================================================================
@@ -244,6 +266,28 @@
         iframe.src = url;
         modal.classList.remove("hidden");
         document.body.style.overflow = "hidden";
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    };
+
+    window.selectStudentP2 = function (id) {
+        const students = ["benjamin", "esteban", "ian", "isaac", "jeremy"];
+        students.forEach((s) => {
+            const content = document.getElementById("p2-content-" + s);
+            const tab = document.getElementById("p2-tab-" + s);
+            if (content && tab) {
+                if (s === id) {
+                    content.classList.remove("hidden", "student-panel-enter");
+                    void content.offsetWidth;
+                    content.classList.add("student-panel-enter");
+                    tab.className = "student-tab px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 tab-active flex items-center gap-1.5";
+                } else {
+                    content.classList.add("hidden");
+                    tab.className = "student-tab px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 bg-white/75 border border-white/90 text-slate-800 hover:bg-white flex items-center gap-1.5";
+                }
+            }
+        });
         if (window.lucide) {
             window.lucide.createIcons();
         }
@@ -297,7 +341,7 @@
                     if (target) target.scrollIntoView({ behavior: "smooth" });
                 }, 150);
             }
-        } else if (hash === "parcial-2" || hash === "p2-muestra" || hash === "p2-individuales") {
+        } else if (hash === "parcial-2" || hash === "p2-muestra" || hash === "p2-individuales" || hash === "p2-videos") {
             window.goToPage("parcial-2", true);
         } else if (hash === "parcial-3") {
             window.goToPage("parcial-3", true);
