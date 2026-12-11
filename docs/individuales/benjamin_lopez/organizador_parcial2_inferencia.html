@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas de Inferencia Estadística — Segundo Parcial ESPE</title>
+
+  <!-- Tipografía Editorial y Técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX para renderizado matemático riguroso -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --paper: #F7F4EE;
+      --paper-card: #FFFDFA;
+      --paper-tint: #EFECE3;
+      --ink: #16191D;
+      --ink-muted: #525B66;
+      --espe: #0A523B;
+      --espe-soft: #E5EFEA;
+      --navy: #142A42;
+      --navy-soft: #E8EEF5;
+      --crimson: #9E2A2B;
+      --crimson-soft: #F7E8E8;
+      --rule: rgba(22, 25, 29, 0.13);
+      --rule-strong: rgba(22, 25, 29, 0.28);
+      --shadow-atlas: 0 18px 40px -18px rgba(20, 42, 66, 0.18), 0 4px 12px -4px rgba(22, 25, 29, 0.06);
+      --ease-atlas: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--espe);
+      color: #FFFFFF;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--espe);
+      outline-offset: 2px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Superficie Cartográfica de Trabajo */
+    #viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: grab;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 24px 24px, rgba(22, 25, 29, 0.11) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    #viewport.dragging {
+      cursor: grabbing;
+    }
+
+    #world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4400px;
+      height: 3000px;
+      transform-origin: 0 0;
+      transition: transform 0.95s var(--ease-atlas);
+      will-change: transform;
+    }
+
+    #world.dragging {
+      transition: none !important;
+    }
+
+    /* Capa de rutas dirigidas SVG */
+    #routes-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .route-line {
+      fill: none;
+      stroke: rgba(20, 42, 66, 0.24);
+      stroke-width: 2.2;
+      stroke-dasharray: 7 7;
+      transition: stroke 0.4s ease, stroke-width 0.4s ease, opacity 0.4s ease;
+    }
+
+    .route-line.active-route {
+      stroke: var(--espe);
+      stroke-width: 3;
+      stroke-dasharray: none;
+    }
+
+    /* Estaciones del Organizador */
+    .station {
+      position: absolute;
+      z-index: 2;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-atlas);
+      padding: 28px 32px;
+      transition: opacity 0.45s ease, border-color 0.35s ease, box-shadow 0.45s ease;
+      cursor: pointer;
+    }
+
+    .station:hover {
+      border-color: var(--espe);
+    }
+
+    #world.focus-mode .station {
+      opacity: 0.26;
+    }
+
+    #world.focus-mode .station.is-active {
+      opacity: 1;
+      border-color: var(--espe);
+      box-shadow: 0 26px 56px -18px rgba(10, 82, 59, 0.24), 0 6px 16px -4px rgba(22, 25, 29, 0.09);
+    }
+
+    .station-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .station-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: 38px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .station-sub {
+      margin: 6px 0 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .station-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--espe-soft);
+      color: var(--espe);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(10, 82, 59, 0.18);
+    }
+
+    .station-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Tipografía y datos */
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+    }
+
+    .formula-block {
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .panel p, .panel li {
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .panel ul {
+      margin: 6px 0 0 0;
+      padding-left: 16px;
+    }
+
+    .panel li + li {
+      margin-top: 4px;
+    }
+
+    /* Tablas compactas limpias */
+    table.atlas-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.3px;
+      margin-top: 8px;
+    }
+
+    table.atlas-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 7px 8px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      background: var(--paper-tint);
+    }
+
+    table.atlas-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    table.atlas-table tr.row-chosen td {
+      background: var(--espe-soft);
+      color: var(--espe);
+      font-weight: 700;
+    }
+
+    table.atlas-table tr.row-reject td {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.8px;
+    }
+
+    /* Badges de decisión sin bordes laterales */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .pill-accept {
+      background: var(--espe-soft);
+      color: var(--espe);
+      border: 1px solid rgba(10, 82, 59, 0.25);
+    }
+
+    .pill-reject {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid rgba(158, 42, 43, 0.28);
+    }
+
+    .pill-neutral {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid rgba(20, 42, 66, 0.2);
+    }
+
+    /* Portada central (Nodo 0) */
+    #st-0 {
+      left: 1620px;
+      top: 1120px;
+      width: 960px;
+      background: linear-gradient(180deg, #FFFDFA 0%, #F4F1E8 100%);
+      border-color: rgba(10, 82, 59, 0.35);
+    }
+
+    #st-0 .station-title {
+      font-size: 52px;
+      letter-spacing: -0.025em;
+    }
+
+    /* Posiciones del Atlas (flujo horario lógico alrededor del núcleo) */
+    #st-1 { left: 320px;  top: 260px;  width: 960px; }
+    #st-2 { left: 1660px; top: 180px;  width: 1020px; }
+    #st-3 { left: 3040px; top: 240px;  width: 1040px; }
+    #st-4 { left: 3040px; top: 1160px; width: 1040px; }
+    #st-5 { left: 340px;  top: 1780px; width: 1140px; }
+    #st-6 { left: 1820px; top: 1880px; width: 1220px; }
+
+    /* Controles flotantes minimalistas */
+    #hud-top {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      pointer-events: auto;
+      background: rgba(255, 253, 250, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px -10px rgba(22, 25, 29, 0.16);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--espe);
+    }
+
+    /* Dock de navegación inferior */
+    #dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      background: rgba(255, 253, 250, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 14px 32px -12px rgba(20, 42, 66, 0.25);
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    #dock::-webkit-scrollbar { height: 4px; }
+    #dock::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 4px; }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--paper-tint);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--espe);
+      color: #FFFFFF;
+    }
+
+    .nav-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--rule-strong);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Leyenda rápida en pantalla */
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior discreta -->
+  <header id="hud-top">
+    <div class="hud-chip">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <strong>ESPE · Estadística NRC 36256</strong>
+      <span style="color:var(--ink-muted)">Christian Benjamín López Aguilar</span>
+    </div>
+    <div class="hud-chip" style="color:var(--ink-muted)">
+      <span><span class="kbd">←</span> <span class="kbd">→</span> Navegar</span>
+      <span><span class="kbd">0</span> Mapa completo</span>
+      <span><span class="kbd">F</span> Pantalla completa</span>
+      <span id="zoom-readout" class="mono" style="color:var(--espe); font-weight:600;">100%</span>
+    </div>
+  </header>
+
+  <!-- Lienzo Infinito -->
+  <main id="viewport" aria-label="Organizador gráfico interactivo de inferencia estadística">
+    <div id="world">
+
+      <!-- Rutas SVG que conectan la secuencia metodológica -->
+      <svg id="routes-svg" viewBox="0 0 4400 3000" aria-hidden="true">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#0A523B" />
+          </marker>
+        </defs>
+        <!-- Centro -> Estación 1 -->
+        <path id="rt-1" class="route-line" d="M 1620 1240 C 1220 1180, 960 980, 820 790" marker-end="url(#arrow)" />
+        <!-- Estación 1 -> Estación 2 -->
+        <path id="rt-2" class="route-line" d="M 1280 510 C 1450 510, 1500 510, 1660 510" marker-end="url(#arrow)" />
+        <!-- Estación 2 -> Estación 3 -->
+        <path id="rt-3" class="route-line" d="M 2680 510 C 2840 510, 2890 520, 3040 520" marker-end="url(#arrow)" />
+        <!-- Estación 3 -> Estación 4 -->
+        <path id="rt-4" class="route-line" d="M 3560 880 C 3560 1000, 3560 1040, 3560 1160" marker-end="url(#arrow)" />
+        <!-- Estación 4 -> Estación 5 -->
+        <path id="rt-5" class="route-line" d="M 3040 1520 C 2320 1720, 1980 1860, 1480 1980" marker-end="url(#arrow)" />
+        <!-- Estación 5 -> Estación 6 -->
+        <path id="rt-6" class="route-line" d="M 1480 2250 C 1640 2250, 1680 2250, 1820 2250" marker-end="url(#arrow)" />
+      </svg>
+
+      <!-- ===================================================================
+           NODO 0: PORTADA DEL ATLAS
+           =================================================================== -->
+      <section class="station" id="st-0" data-idx="0">
+        <div class="station-head">
+          <div>
+            <h1 class="station-title">Inferencia Estadística — Segundo Parcial</h1>
+            <p class="station-sub">Movilidad y Transporte Universitario ESPE (Campus Sangolquí) · Pregunta 8 (Costo %) y Pregunta 9 (Recomendación 1–100)</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Población Base ($N = 100$)</h3>
+            <p>Encuestados originales enumerados secuencialmente del <span class="mono">00</span> al <span class="mono">99</span> sin alterar el orden de recolección.</p>
+            <p style="margin-top:8px;"><span class="pill pill-neutral">TIC's: 74</span> <span class="pill pill-neutral">Bio: 13</span> <span class="pill pill-neutral">Civil: 13</span></p>
+          </div>
+          <div class="panel">
+            <h3>P8 · Factor Económico (%)</h3>
+            <p>Media poblacional: <strong class="mono">74.1479%</strong></p>
+            <p>Desv. poblacional ($\sigma$): <strong class="mono">17.5417%</strong></p>
+            <p>Desv. muestral ($s$): <strong class="mono">17.6301%</strong></p>
+          </div>
+          <div class="panel">
+            <h3>P9 · Recomendación (1–100)</h3>
+            <p>Media poblacional: <strong class="mono">61.4126</strong></p>
+            <p>Desv. poblacional ($\sigma$): <strong class="mono">23.8828</strong></p>
+            <p>Desv. muestral ($s$): <strong class="mono">24.0031</strong></p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; font-size:12.5px; color:var(--ink-muted);">
+          <span>Docente: <strong>Ing. Alexandra Elizabeth Escobar Méndez</strong></span>
+          <span>Nivel de significancia de contraste: <strong class="mono">α = 0.05</strong> (Dos colas, Cola derecha y Cola izquierda)</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ESTACIÓN 1: TAMAÑO DE MUESTRA
+           =================================================================== -->
+      <section class="station" id="st-1" data-idx="1">
+        <div class="station-head">
+          <div>
+            <h2 class="station-title">1. Determinación del Tamaño Óptimo de Muestra</h2>
+            <p class="station-sub">Evaluación de 12 escenarios para población finita ($N = 100$) y selección operativa al $95\%$ de confianza</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-4M12 15V8M17 15v-6"/></svg>
+          </div>
+        </div>
+
+        <div class="formula-block">
+          $$n = \frac{Z^2 \cdot p \cdot q \cdot N}{E^2 \cdot (N - 1) + Z^2 \cdot p \cdot q} \quad \Longrightarrow \quad n = \frac{(1.96)^2 (0.90)(0.10)(100)}{(0.10)^2(99) + (1.96)^2(0.90)(0.10)} = 25.8840 \approx \mathbf{26}$$
+        </div>
+
+        <table class="atlas-table">
+          <thead>
+            <tr>
+              <th>Confianza</th>
+              <th class="num">Z</th>
+              <th class="num">p</th>
+              <th class="num">q</th>
+              <th class="num">Error (E)</th>
+              <th class="num">n Exacto</th>
+              <th class="num">n Redondeado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>99%</td><td class="num">2.576</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.05 / 0.10</td><td class="num">87.02 / 62.63</td><td class="num">88 / 63</td></tr>
+            <tr><td>99%</td><td class="num">2.576</td><td class="num">0.90</td><td class="num">0.10</td><td class="num">0.05 / 0.10</td><td class="num">70.70 / 37.63</td><td class="num">71 / 38</td></tr>
+            <tr><td>95%</td><td class="num">1.960</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.05 / 0.10</td><td class="num">79.51 / 49.24</td><td class="num">80 / 50</td></tr>
+            <tr><td>95%</td><td class="num">1.960</td><td class="num">0.90</td><td class="num">0.10</td><td class="num">0.05</td><td class="num">58.2802</td><td class="num">59</td></tr>
+            <tr class="row-chosen"><td>95% (Elegido)</td><td class="num">1.960</td><td class="num">0.90</td><td class="num">0.10</td><td class="num">0.10</td><td class="num">25.8840</td><td class="num">26 estudiantes</td></tr>
+            <tr><td>90%</td><td class="num">1.645</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.05 / 0.10</td><td class="num">73.21 / 40.59</td><td class="num">74 / 41</td></tr>
+            <tr><td>90%</td><td class="num">1.645</td><td class="num">0.90</td><td class="num">0.10</td><td class="num">0.05 / 0.10</td><td class="num">49.60 / 19.74</td><td class="num">50 / 20</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===================================================================
+           ESTACIÓN 2: TÉCNICAS DE MUESTREO (SIN GRUPOS Y CON GRUPOS)
+           =================================================================== -->
+      <section class="station" id="st-2" data-idx="2">
+        <div class="station-head">
+          <div>
+            <h2 class="station-title">2. Técnicas de Muestreo ($n = 26$)</h2>
+            <p class="station-sub">Comparación entre muestreo global sin grupos (<span class="mono">00–99</span>) y muestreo estratificado por carreras desiguales</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="15" r="3"/></svg>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Muestreo Sin Grupos (Población Total <span class="mono">00–99</span>)</h3>
+            <ul>
+              <li><strong>Sistemático ($k = 3, r = 2$):</strong> saltos regulares $02, 05, 08, \dots, 77$. En P8: $\bar{x}=75.87\%$, $s=18.21$. En P9: $\bar{x}=57.75$, $s=20.42$.</li>
+              <li><strong>Calculadora (<span class="mono">Ran#</span>):</strong> 26 códigos únicos pseudoaleatorios. En P8: $\bar{x}=68.59\%$, $s=17.38$. En P9: $\bar{x}=62.57$, $s=24.04$.</li>
+              <li><strong>Tabla Aleatoria:</strong> lectura de pares de dígitos (<span class="mono">10, 09, 73...</span>). En P8: $\bar{x}=71.65\%$, $s=17.85$. En P9: $\bar{x}=60.38$, $s=23.12$.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Muestreo Con Grupos (Estratificado por Carreras)</h3>
+            <p style="margin-bottom:8px;">Separación en 3 estratos desiguales enumerados desde <span class="mono">00</span>:</p>
+            <!-- Diagrama proporcional SVG geométrico de los 3 estratos -->
+            <svg viewBox="0 0 420 112" width="100%" height="112" aria-label="Proporción de estratos por carrera">
+              <rect x="0" y="6" width="310" height="22" rx="4" fill="#0A523B" />
+              <text x="8" y="21" fill="#FFFFFF" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">TIC's: N₁ = 74 (00–73) → n₁ = 20</text>
+              <rect x="316" y="6" width="50" height="22" rx="4" fill="#142A42" />
+              <rect x="372" y="6" width="48" height="22" rx="4" fill="#525B66" />
+              <text x="0" y="50" fill="#16191D" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">
+                <tspan font-weight="700" fill="#142A42">Biotecnología:</tspan> N₂ = 13 (00–12) → n₂ = 3 (13%)
+              </text>
+              <text x="0" y="70" fill="#16191D" font-size="11.5" font-family="Plus Jakarta Sans, sans-serif">
+                <tspan font-weight="700" fill="#525B66">Ing. Civil:</tspan> N₃ = 13 (00–12) → n₃ = 3 (13%)
+              </text>
+              <text x="0" y="96" fill="#0A523B" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="600">
+                Total combinado = 20 + 3 + 3 = 26 | Sist. P8: s = 16.39 (menor dispersión)
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ESTACIÓN 3: INTERVALOS DE CONFIANZA t (gl = 25)
+           =================================================================== -->
+      <section class="station" id="st-3" data-idx="3">
+        <div class="station-head">
+          <div>
+            <h2 class="station-title">3. Intervalos de Confianza con Distribución $t$ ($gl = 25$)</h2>
+            <p class="station-sub">Validación de cobertura al $90\%$, $95\%$ y $99\%$ frente a las medias poblacionales reales ($\mu_{\text{P8}}=74.15\%$, $\mu_{\text{P9}}=61.41$)</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M5 8v8M19 8v8M12 6v12"/></svg>
+          </div>
+        </div>
+
+        <div class="formula-block">
+          $$IC = \bar{x} \pm t_{\alpha/2,\,gl=25} \cdot \frac{s}{\sqrt{n}} \qquad \big(t_{90\%} = 1.7081,\; t_{95\%} = 2.0595,\; t_{99\%} = 2.7874\big)$$
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th>Técnica (IC 95%)</th>
+                  <th class="num">Sin Grupos P8</th>
+                  <th class="num">Por Carreras P8</th>
+                  <th class="num">¿$\mu$?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Sistemático</td><td class="num">[68.51; 83.22]</td><td class="num">[67.27; 80.51]</td><td class="num"><span class="pill pill-accept">Sí</span></td></tr>
+                <tr><td>Calculadora</td><td class="num">[61.57; 75.61]</td><td class="num">[59.34; 76.79]</td><td class="num"><span class="pill pill-accept">Sí</span></td></tr>
+                <tr><td>Tabla Aleatoria</td><td class="num">[64.44; 78.86]</td><td class="num">[71.47; 85.63]</td><td class="num"><span class="pill pill-accept">Sí</span></td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:12px; color:var(--ink-muted); margin-top:8px;">En P9, todos los IC 95% cubrieron $\mu_{\text{P9}}=61.41$; destacan Tabla Sin Grupos ($[51.05; 69.72]$) y Tabla Estratificada ($[51.94; 70.26]$).</p>
+          </div>
+
+          <!-- Gráfico SVG Geométrico de Barras de Error IC 95% P8 -->
+          <div class="panel">
+            <h3>Cobertura IC 95% P8 frente a $\mu = 74.15\%$</h3>
+            <svg viewBox="0 0 420 148" width="100%" height="148" aria-label="Gráfico de intervalos de confianza al 95%">
+              <!-- Eje X (55 a 90) -> x = (val - 55) * 10 + 40 -->
+              <line x1="40" y1="122" x2="395" y2="122" stroke="#16191D" stroke-width="1" />
+              <!-- Línea vertical mu = 74.15 -> x = 231.5 -->
+              <line x1="231.5" y1="8" x2="231.5" y2="122" stroke="#9E2A2B" stroke-width="1.8" stroke-dasharray="4 3" />
+              <text x="236" y="18" fill="#9E2A2B" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">μ = 74.15%</text>
+
+              <!-- Sist Sin: 68.51..83.22 (175.1..322.2) -->
+              <line x1="175" y1="36" x2="322" y2="36" stroke="#0A523B" stroke-width="2.5" />
+              <circle cx="249" cy="36" r="4" fill="#0A523B" />
+              <text x="6" y="40" fill="#16191D" font-size="10.5">Sist. SG</text>
+
+              <!-- Calc Sin: 61.57..75.61 (105.7..246.1) -->
+              <line x1="106" y1="58" x2="246" y2="58" stroke="#142A42" stroke-width="2.5" />
+              <circle cx="176" cy="58" r="4" fill="#142A42" />
+              <text x="6" y="62" fill="#16191D" font-size="10.5">Calc. SG</text>
+
+              <!-- Sist Est: 67.27..80.51 (162.7..295.1) -->
+              <line x1="163" y1="80" x2="295" y2="80" stroke="#0A523B" stroke-width="2.5" />
+              <circle cx="229" cy="80" r="4" fill="#0A523B" />
+              <text x="6" y="84" fill="#16191D" font-size="10.5">Sist. Est.</text>
+
+              <!-- Tab Est: 71.47..85.63 (204.7..346.3) -->
+              <line x1="205" y1="102" x2="346" y2="102" stroke="#142A42" stroke-width="2.5" />
+              <circle cx="276" cy="102" r="4" fill="#142A42" />
+              <text x="6" y="106" fill="#16191D" font-size="10.5">Tab. Est.</text>
+
+              <text x="40" y="138" fill="#525B66" font-size="10" font-family="JetBrains Mono, monospace">55%</text>
+              <text x="140" y="138" fill="#525B66" font-size="10" font-family="JetBrains Mono, monospace">65%</text>
+              <text x="240" y="138" fill="#525B66" font-size="10" font-family="JetBrains Mono, monospace">75%</text>
+              <text x="340" y="138" fill="#525B66" font-size="10" font-family="JetBrains Mono, monospace">85%</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ESTACIÓN 4: METODOLOGÍA DE 5 PASOS Y 3 REGIONES CRÍTICAS
+           =================================================================== -->
+      <section class="station" id="st-4" data-idx="4">
+        <div class="station-head">
+          <div>
+            <h2 class="station-title">4. Pruebas de Hipótesis: 5 Pasos y Regiones Críticas</h2>
+            <p class="station-sub">Procedimiento formal de Lind, Marchal y Wathen (2015) evaluado con $\alpha = 0.05$ en los tres tipos de contraste</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 18c4 0 5-12 10-12s6 12 10 12"/></svg>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:14px;">
+          <h3>Secuencia Metodológica Obligatoria (5 Pasos)</h3>
+          <p><strong>1)</strong> Plantear $H_0$ y $H_1$ &nbsp;→&nbsp; <strong>2)</strong> Definir $\alpha = 0.05$, distribución ($Z$ o $t$) y $gl$ &nbsp;→&nbsp; <strong>3)</strong> Calcular el estadístico de prueba &nbsp;→&nbsp; <strong>4)</strong> Comparar contra el valor crítico o valor-$p$ &nbsp;→&nbsp; <strong>5)</strong> Decidir e interpretar en el contexto ESPE.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Curva Dos Colas -->
+          <div class="panel">
+            <h3>Dos Colas ($H_1: \ne$)</h3>
+            <svg viewBox="0 0 240 105" width="100%" height="105" aria-label="Curva normal dos colas">
+              <path d="M 15 80 C 45 80, 62 72, 78 46 C 92 22, 106 12, 120 12 C 134 12, 148 22, 162 46 C 178 72, 195 80, 225 80" fill="none" stroke="#142A42" stroke-width="2" />
+              <path d="M 15 80 C 38 80, 52 75, 62 66 L 62 80 Z" fill="rgba(158,42,43,0.35)" />
+              <path d="M 178 66 C 188 75, 202 80, 225 80 L 178 80 Z" fill="rgba(158,42,43,0.35)" />
+              <line x1="12" y1="80" x2="228" y2="80" stroke="#16191D" stroke-width="1" />
+              <text x="26" y="96" fill="#9E2A2B" font-size="10.5" font-family="JetBrains Mono, monospace">−1.96</text>
+              <text x="172" y="96" fill="#9E2A2B" font-size="10.5" font-family="JetBrains Mono, monospace">+1.96</text>
+              <text x="90" y="54" fill="#0A523B" font-size="10.5" font-weight="600">95% Acepta</text>
+            </svg>
+            <p>Rechaza $H_0$ si $|Z| > 1.9600$ o $p < 0.05$.</p>
+          </div>
+
+          <!-- Curva Cola Derecha -->
+          <div class="panel">
+            <h3>Cola Derecha ($H_1: >$)</h3>
+            <svg viewBox="0 0 240 105" width="100%" height="105" aria-label="Curva normal cola derecha">
+              <path d="M 15 80 C 45 80, 62 72, 78 46 C 92 22, 106 12, 120 12 C 134 12, 148 22, 162 46 C 178 72, 195 80, 225 80" fill="none" stroke="#142A42" stroke-width="2" />
+              <path d="M 168 56 C 180 72, 196 80, 225 80 L 168 80 Z" fill="rgba(158,42,43,0.35)" />
+              <line x1="12" y1="80" x2="228" y2="80" stroke="#16191D" stroke-width="1" />
+              <text x="160" y="96" fill="#9E2A2B" font-size="10.5" font-family="JetBrains Mono, monospace">+1.645</text>
+              <text x="84" y="54" fill="#0A523B" font-size="10.5" font-weight="600">95% Acepta</text>
+            </svg>
+            <p>Rechaza $H_0$ si $Z > +1.6449$ o $p < 0.05$.</p>
+          </div>
+
+          <!-- Curva Cola Izquierda -->
+          <div class="panel">
+            <h3>Cola Izquierda ($H_1: <$)</h3>
+            <svg viewBox="0 0 240 105" width="100%" height="105" aria-label="Curva normal cola izquierda">
+              <path d="M 15 80 C 45 80, 62 72, 78 46 C 92 22, 106 12, 120 12 C 134 12, 148 22, 162 46 C 178 72, 195 80, 225 80" fill="none" stroke="#142A42" stroke-width="2" />
+              <path d="M 15 80 C 44 80, 60 72, 72 56 L 72 80 Z" fill="rgba(158,42,43,0.35)" />
+              <line x1="12" y1="80" x2="228" y2="80" stroke="#16191D" stroke-width="1" />
+              <text x="48" y="96" fill="#9E2A2B" font-size="10.5" font-family="JetBrains Mono, monospace">−1.645</text>
+              <text x="95" y="54" fill="#0A523B" font-size="10.5" font-weight="600">95% Acepta</text>
+            </svg>
+            <p>Rechaza $H_0$ si $Z < -1.6449$ o $p < 0.05$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ESTACIÓN 5: PRUEBAS DE HIPÓTESIS DE UNA MUESTRA
+           =================================================================== -->
+      <section class="station" id="st-5" data-idx="5">
+        <div class="station-head">
+          <div>
+            <h2 class="station-title">5. Pruebas de Hipótesis de Una Muestra ($\alpha = 0.05$)</h2>
+            <p class="station-sub">Contrastes paramétricos para muestra grande ($Z$), muestra pequeña ($t$) y proporción ($Z_p$) en las tres colas</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- 5.1 Grande Z -->
+          <div class="panel">
+            <h3>5.1 Muestra Grande ($Z$, P8)</h3>
+            <p class="mono" style="margin-bottom:6px;">n = 45, x̄ = 70.64%, σ = 17.54%, μ₀ = 70%</p>
+            <div class="formula-block" style="padding:8px; font-size:13px;">
+              $$Z = \frac{70.6360 - 70}{17.5417 / \sqrt{45}} = \mathbf{0.2432}$$
+            </div>
+            <p><span class="pill pill-accept">No rechaza H₀ (3 colas)</span></p>
+            <p style="margin-top:6px;">$p_{\text{2 colas}} = 0.8078$. El peso económico muestral es consistente con $70\%$.</p>
+          </div>
+
+          <!-- 5.2 Pequeña t -->
+          <div class="panel">
+            <h3>5.2 Muestra Pequeña ($t$, P9)</h3>
+            <p class="mono" style="margin-bottom:6px;">n = 26, gl = 25, x̄ = 57.75, s = 20.42, μ₀ = 65</p>
+            <div class="formula-block" style="padding:8px; font-size:13px;">
+              $$t = \frac{57.7527 - 65}{20.4160 / \sqrt{26}} = \mathbf{-1.8101}$$
+            </div>
+            <p><span class="pill pill-reject">Rechaza Cola Izq. (p = 0.0412)</span></p>
+            <p style="margin-top:6px;">La recomendación media es significativamente inferior a $65$ puntos (validado en Jamovi: $t = -1.81$).</p>
+          </div>
+
+          <!-- 5.3 Proporción -->
+          <div class="panel">
+            <h3>5.3 Proporción ($Z_p$, P8 $\ge 80\%$)</h3>
+            <p class="mono" style="margin-bottom:6px;">n = 80, x = 56 → p̂ = 0.70, π₀ = 0.60</p>
+            <div class="formula-block" style="padding:8px; font-size:13px;">
+              $$Z_p = \frac{0.70 - 0.60}{\sqrt{0.60 \cdot 0.40 / 80}} = \mathbf{1.8257}$$
+            </div>
+            <p><span class="pill pill-reject">Rechaza Cola Der. (p = 0.0339)</span></p>
+            <p style="margin-top:6px;">La proporción de alta sensibilidad económica supera significativamente el $60\%$.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ESTACIÓN 6: PRUEBAS DE HIPÓTESIS DE DOS MUESTRAS
+           =================================================================== -->
+      <section class="station" id="st-6" data-idx="6">
+        <div class="station-head">
+          <div>
+            <h2 class="station-title">6. Pruebas de Hipótesis de Dos Muestras ($\alpha = 0.05$)</h2>
+            <p class="station-sub">Comparación de grupos independientes, muestras dependientes pareadas (Antes/Después) y dos proporciones</p>
+          </div>
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg>
+          </div>
+        </div>
+
+        <table class="atlas-table">
+          <thead>
+            <tr>
+              <th>Tipo de Prueba</th>
+              <th>Muestras / Variable</th>
+              <th class="num">Estadístico</th>
+              <th class="num">Valor-p clave</th>
+              <th>Decisión e Interpretación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>6.1 Dos Grandes Indep. ($Z$)</strong></td>
+              <td>$n_1=60$ ($74.74\%$) vs $n_2=40$ ($73.26\%$) · P8</td>
+              <td class="num">Z = 0.4050</td>
+              <td class="num">0.6855</td>
+              <td><span class="pill pill-accept">No rechaza H₀</span> Comportamiento homogéneo entre cohortes.</td>
+            </tr>
+            <tr class="row-reject">
+              <td><strong>6.2 Dos Pequeñas Indep. ($t$)</strong></td>
+              <td>TIC's ($n_1=10, 56.93$) vs Bio/Civil ($n_2=7, 81.47$) · P9</td>
+              <td class="num">t = -2.3661</td>
+              <td class="num">0.0319 (2c) / 0.0159 (izq)</td>
+              <td><span class="pill pill-reject">Rechaza H₀</span> TIC's recomienda significativamente menos ($gl=15$).</td>
+            </tr>
+            <tr class="row-reject">
+              <td><strong>6.3 Dependientes Pareadas ($t_d$)</strong></td>
+              <td>Antes ($62.67$) vs Después ($72.79$), $n=7$ pares · P9</td>
+              <td class="num">t_d = 4.6601</td>
+              <td class="num">0.0035 (2c) / 0.0017 (der)</td>
+              <td><span class="pill pill-reject">Rechaza H₀</span> La mejora de rutas elevó en $+10.11$ puntos ($gl=6$).</td>
+            </tr>
+            <tr>
+              <td><strong>6.4 Dos Proporciones ($Z$)</strong></td>
+              <td>Hombres ($28/54=51.9\%$) vs Mujeres ($20/39=51.3\%$)</td>
+              <td class="num">Z = 0.0543</td>
+              <td class="num">0.9567 ($\chi^2 = 0.0029$)</td>
+              <td><span class="pill pill-accept">No rechaza H₀</span> Misma sensibilidad económica en ambos géneros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Barra de Navegación Inferior -->
+  <nav id="dock" aria-label="Controles de presentación">
+    <button class="nav-btn" id="btn-prev" title="Paso anterior (Flecha izquierda)">
+      <svg class="icon-sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      Anterior
+    </button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn active" data-target="overview">Mapa</button>
+    <button class="nav-btn" data-target="0">Portada</button>
+    <button class="nav-btn" data-target="1">1. Muestra</button>
+    <button class="nav-btn" data-target="2">2. Muestreo</button>
+    <button class="nav-btn" data-target="3">3. IC (t)</button>
+    <button class="nav-btn" data-target="4">4. Reglas</button>
+    <button class="nav-btn" data-target="5">5. PH 1M</button>
+    <button class="nav-btn" data-target="6">6. PH 2M</button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn" id="btn-next" title="Siguiente paso (Flecha derecha)">
+      Siguiente
+      <svg class="icon-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn" id="btn-zout" title="Alejar zoom">−</button>
+    <button class="nav-btn" id="btn-zin" title="Acercar zoom">+</button>
+  </nav>
+
+  <script>
+    (function () {
+      const viewport = document.getElementById('viewport');
+      const world = document.getElementById('world');
+      const zoomReadout = document.getElementById('zoom-readout');
+      const stations = Array.from(document.querySelectorAll('.station'));
+      const navButtons = Array.from(document.querySelectorAll('.nav-btn[data-target]'));
+      const routeLines = Array.from(document.querySelectorAll('.route-line'));
+
+      const state = {
+        scale: 0.35,
+        tx: 0,
+        ty: 0,
+        current: 'overview',
+        isDragging: false,
+        startX: 0,
+        startY: 0,
+        dragMoved: false
+      };
+
+      const order = ['overview', '0', '1', '2', '3', '4', '5', '6'];
+
+      function applyTransform() {
+        world.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+        zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
+      }
+
+      function focusOverview() {
+        state.current = 'overview';
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const worldW = 4360;
+        const worldH = 2660;
+        const scale = Math.min((vw - 80) / worldW, (vh - 130) / worldH);
+        state.scale = Math.max(0.2, Math.min(scale, 1));
+        state.tx = (vw - worldW * state.scale) / 2;
+        state.ty = (vh - worldH * state.scale) / 2 - 10;
+
+        world.classList.remove('focus-mode');
+        stations.forEach(s => s.classList.remove('is-active'));
+        routeLines.forEach(r => r.classList.remove('active-route'));
+        updateDock();
+        applyTransform();
+      }
+
+      function focusStation(idxStr) {
+        const el = document.getElementById(`st-${idxStr}`);
+        if (!el) return focusOverview();
+
+        state.current = String(idxStr);
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const x = el.offsetLeft;
+        const y = el.offsetTop;
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+
+        const padX = 110;
+        const padY = 150;
+        const targetScale = Math.min((vw - padX) / w, (vh - padY) / h, 1.18);
+        state.scale = targetScale;
+        state.tx = vw / 2 - (x + w / 2) * state.scale;
+        state.ty = (vh - 46) / 2 - (y + h / 2) * state.scale;
+
+        world.classList.add('focus-mode');
+        stations.forEach(s => s.classList.toggle('is-active', s === el));
+        routeLines.forEach(r => r.classList.toggle('active-route', r.id === `rt-${idxStr}`));
+        updateDock();
+        applyTransform();
+      }
+
+      function updateDock() {
+        navButtons.forEach(b => {
+          b.classList.toggle('active', b.dataset.target === state.current);
+        });
+      }
+
+      function step(delta) {
+        const pos = order.indexOf(state.current);
+        const nextPos = (pos + delta + order.length) % order.length;
+        const target = order[nextPos];
+        if (target === 'overview') focusOverview();
+        else focusStation(target);
+      }
+
+      // Click en botones de navegación
+      navButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.target;
+          if (t === 'overview') focusOverview();
+          else focusStation(t);
+        });
+      });
+
+      document.getElementById('btn-prev').addEventListener('click', () => step(-1));
+      document.getElementById('btn-next').addEventListener('click', () => step(1));
+
+      // Click directo en una estación del lienzo
+      stations.forEach(st => {
+        st.addEventListener('click', (e) => {
+          if (state.dragMoved) return;
+          e.stopPropagation();
+          focusStation(st.dataset.idx);
+        });
+      });
+
+      // Click en el fondo del mapa vuelve a vista general si no se arrastró
+      viewport.addEventListener('click', (e) => {
+        if (!state.dragMoved && e.target === viewport) {
+          focusOverview();
+        }
+      });
+
+      // Pan con ratón
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        state.isDragging = true;
+        state.dragMoved = false;
+        state.startX = e.clientX - state.tx;
+        state.startY = e.clientY - state.ty;
+        viewport.classList.add('dragging');
+        world.classList.add('dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!state.isDragging) return;
+        const nx = e.clientX - state.startX;
+        const ny = e.clientY - state.startY;
+        if (Math.hypot(nx - state.tx, ny - state.ty) > 4) state.dragMoved = true;
+        state.tx = nx;
+        state.ty = ny;
+        applyTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!state.isDragging) return;
+        state.isDragging = false;
+        viewport.classList.remove('dragging');
+        world.classList.remove('dragging');
+        setTimeout(() => { state.dragMoved = false; }, 30);
+      });
+
+      // Zoom con rueda centrado en el cursor
+      function zoomAt(factor, cx, cy) {
+        const nextScale = Math.max(0.18, Math.min(state.scale * factor, 2.2));
+        const ratio = nextScale / state.scale;
+        state.tx = cx - (cx - state.tx) * ratio;
+        state.ty = cy - (cy - state.ty) * ratio;
+        state.scale = nextScale;
+        applyTransform();
+      }
+
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        zoomAt(factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      document.getElementById('btn-zin').addEventListener('click', () => {
+        zoomAt(1.18, viewport.clientWidth / 2, viewport.clientHeight / 2);
+      });
+
+      document.getElementById('btn-zout').addEventListener('click', () => {
+        zoomAt(0.84, viewport.clientWidth / 2, viewport.clientHeight / 2);
+      });
+
+      // Atajos de teclado ideales para grabar el video
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          step(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          step(-1);
+        } else if (e.key === '0' || e.key === 'Escape') {
+          focusOverview();
+        } else if (e.key >= '1' && e.key <= '6') {
+          focusStation(e.key);
+        } else if (e.key.toLowerCase() === 'f') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+          else document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (state.current === 'overview') focusOverview();
+        else focusStation(state.current);
+      });
+
+      focusOverview();
+    })();
+  </script>
+</body>
+</html>
